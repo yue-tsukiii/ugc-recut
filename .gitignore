@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+.env*
+*.pem
+*.key
+# 录像、人声、抠像都不进仓库
+*.mov
+*.mp4
+*.webm
+assets/sample/public/*
+!assets/sample/public/click.wav
+!assets/sample/public/pop.wav
+assets/sample/src/kit/
+assets/sample/work/
+assets/sample/out/
+assets/sample/package-lock.json
+release/
+__pycache__/
