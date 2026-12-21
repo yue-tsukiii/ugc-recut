@@ -1,0 +1,111 @@
+# ugc-recut
+
+[中文](README.md) · [English](README.en.md) · 日本語
+
+**カメラに向かって話す動画と製品デモを、よく見られている縦型ショート動画のように編集し直します。** Claude Code の skill です。
+
+## できあがりの例
+
+6本とも同じ録音から作り、見た目を1本ずつ変えています。画像を押すと、音声つきの動画が見られます。音声は中国語で、字幕と画面の文字は日本語です。
+
+<table>
+<tr>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/0-self-driving-crm.ja.mp4"><img src="docs/samples/ja/0-self-driving-crm.webp" width="100%" alt="サンプル：オープンソースのCRMを紹介"></a><br><b>製品を紹介する</b><br>頭の後ろにタイトル。レイアウトを次々に切り替えます</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/1-build-with-ai.ja.mp4"><img src="docs/samples/ja/1-build-with-ai.webp" width="100%" alt="サンプル：AIでCRMを作る"></a><br><b>AIで何かを作る</b><br>下に1行打つと、上に結果が出てきます</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/2-one-person-limit.ja.mp4"><img src="docs/samples/ja/2-one-person-limit.webp" width="100%" alt="サンプル：一人で追えるお客さんの限界"></a><br><b>一人では手が回らない</b><br>白い週間カレンダーが、一マスずつ埋まります</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/3-agentic-workflow.ja.mp4"><img src="docs/samples/ja/3-agentic-workflow.webp" width="100%" alt="サンプル：エージェント型のワークフロー"></a><br><b>流れを説明する</b><br>つないだ箱の間を、光が走ります</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/4-runaway-horse.ja.mp4"><img src="docs/samples/ja/4-runaway-horse.webp" width="100%" alt="サンプル：暴れ馬"></a><br><b>危険を伝える</b><br>カラーのステージ。大事な言葉で、壁の色が変わります</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/5-hard-limits.ja.mp4"><img src="docs/samples/ja/5-hard-limits.webp" width="100%" alt="サンプル：越えない線"></a><br><b>ルールやリストを見せる</b><br>人をぼかしてカードを見せ、項目に一つずつ鍵をかけます</td>
+</tr>
+</table>
+
+動画に出てくる人名、会社名、数字、アプリの画面は架空のものです。
+
+## インストール
+
+```bash
+git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
+```
+
+あとは Claude Code に、そのまま頼みます。
+
+- 「このトーク動画を、人気のショート動画のように編集し直して」
+- 「この5分の録音を何本かに分けて、1本ずつ違う見た目にして」
+- 「無地の背景はどんなものがよく使われる？ グリッド以外に、コードで描ける背景は？」
+
+skill の説明は中国語で書いていますが、Claude には日本語で頼めます。
+
+### 先に入れておくもの
+
+コマンドは Mac 用で、[Homebrew](https://brew.sh) を使います。すでに入っているものは飛ばしてください。
+
+**1. 動画の書き出し：** Node 20 以上、ffmpeg、Python 3 のライブラリ2つ。
+
+```bash
+brew install node ffmpeg
+python3 -m pip install numpy pillow
+```
+
+**2. 人物の切り抜き：** Apple のコマンドラインツール。Xcode 全体は要りません。切り抜きには macOS 14 以上の標準機能を使いますが、初回だけスクリプトのコンパイルが必要です。
+
+```bash
+xcode-select --install
+```
+
+**3. 文字起こしと字幕のタイミング合わせ：** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) と、約570 MB のモデル。単語ごとの時刻がすでにあれば、飛ばせます。
+
+```bash
+brew install whisper.cpp
+mkdir -p ~/.cache/whisper-cpp
+curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+```
+
+## 入っているもの
+
+**人物 + デモのレイアウト19種類。** 位置と大きさは、元の動画から測りました。
+
+<a href="docs/layouts.ja.webp"><img src="docs/layouts.ja.webp" width="100%" alt="19種類のレイアウト図"></a>
+
+**コードで描く背景23種類。** すべて動きます。色は自由に変えられます。
+
+<a href="docs/backgrounds.ja.webp"><img src="docs/backgrounds.ja.webp" width="100%" alt="コードで描く23種類の背景"></a>
+
+<details><summary><b>無地の背景14色</b></summary>
+
+<img src="docs/solids.ja.webp" width="100%" alt="無地の背景14色">
+
+</details>
+
+**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。ほかに Remotion の部品、サンプル6本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
+
+## 録画がなくても試せます
+
+サンプルのソースはそのまま動きます。人物の代わりに、イラストが出ます。
+
+```bash
+cd ~/.claude/skills/ugc-recut/assets/sample
+npm install
+npm run setup
+npm run studio
+```
+
+背景だけなら、Remotion なしでも使えます。[`bg.js`](assets/kit/bg.js) はほかのライブラリに依存せず、canvas があればどこでも描けます。
+
+```js
+import { drawBg, PALETTES } from "./bg.js";
+const c = document.querySelector("canvas"), ctx = c.getContext("2d");
+const loop = (ms) => { drawBg(ctx, "stage", c.width, c.height, ms / 1000, PALETTES.stageblue); requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+```
+
+## 参考にした動画
+
+Instagram の動画29本です。リンクと、それぞれから何を学んだかを [references/sources.md](references/sources.md)（中国語）にまとめています。このリポジトリにあるのはリンクだけで、元の動画の画面は入っていません。
+
+## ライセンス
+
+- コードと図：[MIT](LICENSE)
+- **サンプル動画とプレビュー画像に写っている本人の姿、声、話の内容は、MIT の対象外です。** 仕上がりを見せるためだけに載せています。編集、合成、モデルの学習には使わないでください。
+- [Remotion](https://www.remotion.dev/docs/license) には独自のライセンスがあります。個人と小さなチームは無料で、規模の大きい会社は購入が必要です。使う前に確認してください。

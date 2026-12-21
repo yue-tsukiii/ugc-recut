@@ -1,8 +1,8 @@
 # ugc-recut
 
-**把「真人口播 + 产品 demo」的竖屏视频，重新剪成热门短视频的样子。** 一个 Claude Code skill。
+中文 · [English](README.en.md) · [日本語](README.ja.md)
 
-*A Claude Code skill that recuts talking-head + product-demo footage into vertical short videos: 19 layouts, 23 code-drawn animated backgrounds, 14 solid colours, cutout and caption scripts, and six sample films built with Remotion. Docs are in Chinese; Claude can work with it in any language.*
+**把「真人口播 + 产品 demo」的竖屏视频，重新剪成热门短视频的样子。** 一个 Claude Code skill。
 
 ## 剪出来是这样
 
