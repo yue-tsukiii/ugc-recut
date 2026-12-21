@@ -35,7 +35,30 @@ git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recu
 - 「这段 5 分钟的录音剪成几条，每条换一种样式」
 - 「纯色背景一般有哪些？除了网格还有什么代码背景？」
 
-要有：Node 20 以上、ffmpeg、Python 3（numpy、Pillow）。抠人用的是 macOS 自带的功能，要 macOS 14 以上。转写用 [whisper.cpp](https://github.com/ggml-org/whisper.cpp)，已经有每个词的时间就不用装。
+### 要先装的东西
+
+命令按 Mac 写，用 [Homebrew](https://brew.sh) 装。已经有的跳过。
+
+**1. 出片用的：** Node 20 以上、ffmpeg、Python 3 的两个库。
+
+```bash
+brew install node ffmpeg
+python3 -m pip install numpy pillow
+```
+
+**2. 抠人用的：** 苹果的命令行开发工具，不用装整个 Xcode。抠人的功能是 macOS 自带的，要 macOS 14 以上，但脚本第一次跑要先编译。
+
+```bash
+xcode-select --install
+```
+
+**3. 听口播、对字幕用的：** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 和一个约 570 MB 的模型。已经有每个词的时间，这一步可以跳过。
+
+```bash
+brew install whisper.cpp
+mkdir -p ~/.cache/whisper-cpp
+curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+```
 
 ## 里面有什么
 

@@ -74,13 +74,16 @@ node <skill>/scripts/boards.mjs <输出目录>
 
 ## 步骤
 
+第一次用，先查要的东西在不在：`node -v`（20 以上）、`ffmpeg -version`、`python3 -c "import numpy, PIL"`；要抠人再查 `xcode-select -p`，要转写再查 `whisper-cli` 和模型文件。缺的照 `README.md` 的「要先装的东西」告诉用户怎么装，模型约 570 MB，下载前先问。
+
 1. **拿干净的源片。** 要没有字幕、没有剪过画面的真人原片，加上 demo 的录屏或截图。成片里已经烧了字幕的，只能整段用，不能换版式；缺什么直接告诉用户。
 2. **搭项目。** 把 `assets/sample/` 复制出来当项目，`assets/kit/` 复制成项目的 `src/kit/`，然后 `npm install`。之后跑 `tools/` 里的脚本要设 `UGC_RECUT=<skill>`，它们要找 `scripts/`。
 3. **词的时间。** 有现成的就用；没有就用 whisper.cpp 转写，长录音切成 20 秒左右一段一段转，整条一起转时间会漂：
    ```bash
    ffmpeg -i 原片.mov -ar 16000 -ac 1 voice16.wav
-   whisper-cli -l zh -m <模型> --prompt "<专有名词>" -f voice16.wav -ojf -of words
+   whisper-cli -l zh -m ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin --prompt "<专有名词>" -f voice16.wav -ojf -of words
    ```
+   模型放在别处就换成那个路径。`-l zh` 是中文，别的语言换成 `en`、`ja` 等。
    中文的 token 常常是单字，不要直接当词用：对着原话按词分好，听错的字改对，写成 `words.json`（格式见 `cues.mjs` 开头）。停顿后的第一个词容易标早，对着音量改。再并成字幕：
    ```bash
    node <skill>/scripts/cues.mjs words.json tools/clips.json src/more/cues.ts
