@@ -1,6 +1,6 @@
 # ugc-recut
 
-[中文](README.md) · [English](README.en.md) · 日本語
+[English](README.md) · [中文](README.zh.md) · 日本語
 
 **カメラに向かって話す動画と製品デモを、よく見られている縦型ショート動画のように編集し直します。** Claude Code の skill です。
 

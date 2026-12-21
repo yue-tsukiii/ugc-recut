@@ -74,7 +74,7 @@ node <skill>/scripts/boards.mjs <输出目录>
 
 ## 步骤
 
-第一次用，先查要的东西在不在：`node -v`（20 以上）、`ffmpeg -version`、`python3 -c "import numpy, PIL"`；要抠人再查 `xcode-select -p`，要转写再查 `whisper-cli` 和模型文件。缺的照 `README.md` 的「要先装的东西」告诉用户怎么装，模型约 570 MB，下载前先问。
+第一次用，先查要的东西在不在：`node -v`（20 以上）、`ffmpeg -version`、`python3 -c "import numpy, PIL"`；要抠人再查 `xcode-select -p`，要转写再查 `whisper-cli` 和模型文件。缺的照 `README.zh.md` 的「要先装的东西」告诉用户怎么装，模型约 570 MB，下载前先问。
 
 1. **拿干净的源片。** 要没有字幕、没有剪过画面的真人原片，加上 demo 的录屏或截图。成片里已经烧了字幕的，只能整段用，不能换版式；缺什么直接告诉用户。
 2. **搭项目。** 把 `assets/sample/` 复制出来当项目，`assets/kit/` 复制成项目的 `src/kit/`，然后 `npm install`。之后跑 `tools/` 里的脚本要设 `UGC_RECUT=<skill>`，它们要找 `scripts/`。
