@@ -7,8 +7,10 @@ import { BLUE, Email, Flow, LeadCard, LeadTable, Notice, Progress, Three } from 
 
 export const FRAMES = 718;
 const M = meta.sample, END = 23.93, s2f = (s: number) => Math.round(s * 30);
+/** 人这样摆的时候，下巴在画面第几行（填给字幕的 under） */
+const chin = (top: number, scale: number) => Math.round(top + (M.chin - M.headTop) * scale);
 const Me: React.FC<{ cx?: number; top: number; scale: number; from: number; push?: number }> = ({ cx = 540, ...p }) => <Person src="sample.webm" w={1620} h={1080} headX={M.headX} headTop={M.headTop} cx={cx} {...p} />;
-const Cap: React.FC<{ from: number; y: number; look?: "plate"; size?: number; x?: number }> = (p) => <Captions cues={CUES} end={END} accent={BLUE} keyInk="#fff" size={76} look="plate" {...p} />;
+const Cap: React.FC<{ from: number; y: number; look?: "plate"; size?: number; x?: number; under?: number }> = (p) => <Captions cues={CUES} end={END} accent={BLUE} keyInk="#fff" size={76} look="plate" {...p} />;
 const Scene: React.FC<{ a: number; b: number; name: string; children: React.ReactNode }> = ({ a, b, name, children }) => <Sequence from={a} durationInFrames={b - a} name={name}>{children}</Sequence>;
 
 const navy = pal("navy", { bg: "#0B1430", accent: "#2E5BFF" }), icons = pal("ink", { bg: "#080C19", accent: "#2E5BFF" }), code = pal("slateblack", { accent: "#6E93FF" });
@@ -38,8 +40,8 @@ export const Film: React.FC = () => (
     <Scene a={199} b={242} name="界面铺满，人站右下 / 暖白">
       <Bg id="solid" p={pal("warmwhite")} />
       <Email from={2} to={38} />
-      <Me from={199} scale={0.82} cx={720} top={1122} />
-      <Cap from={199} y={1640} x={720} size={78} />
+      <Me from={199} scale={0.98} cx={720} top={934} />
+      <Cap from={199} y={1630} x={720} size={78} under={chin(934, 0.98)} />
     </Scene>
     <Scene a={242} b={373} name="人站在流程图前 / 流程连线">
       <Bg id="nodes" p={editor} />
@@ -69,8 +71,8 @@ export const Film: React.FC = () => (
     <Scene a={658} b={FRAMES} name="三个阶段 / 彩色舞台">
       <Bg id="stage" p={wall} offset={6} />
       <Three at={s2f(22.285) - 658} />
-      <Me from={658} scale={0.98} top={956} />
-      <Cap from={658} y={1600} size={96} />
+      <Me from={658} scale={1.1} top={830} />
+      <Cap from={658} y={1600} size={96} under={chin(830, 1.1)} />
     </Scene>
     <Audio src={staticFile("sample.wav")} />
     {[[153, "pop"], [s2f(10.3), "pop"], [s2f(11.83), "pop"], [s2f(15.3), "pop"], [s2f(16.2), "click"], [s2f(22.96), "pop"]].map(([f, n]) => <Sequence key={f} from={f as number} durationInFrames={30}><Audio src={staticFile(`${n}.wav`)} volume={0.22} /></Sequence>)}

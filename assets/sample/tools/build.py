@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从一段录像做出每条片子要的素材：public/<编号>.webm（抠好的人，透明）、public/<编号>.wav（人声）、src/more/meta.json（头的位置）。
+"""从一段录像做出每条片子要的素材：public/<编号>.webm（抠好的人，透明）、public/<编号>.wav（人声）、src/more/meta.json（头的中线、头顶、下巴在哪里）。
 
   python3 tools/build.py 录像.mov [编号 ...]      不写编号就全做
 
@@ -9,7 +9,7 @@ tools/clips.json 里写：
   drop / body   传给 edge.py 的 --drop、--body，说明见 edge.py。不需要就删掉；body 只在 black 时有用
   relight  脸忽然变暗的地方按前后画面补光。face / shirt 是脸和衣服在画面里的上下范围（像素）。不需要就删掉
 要有 ffmpeg、numpy、Pillow；抠人用 macOS 14 以上自带的 Vision。帧都放在 work/，重跑时已经做过的不再做。"""
-import json, os, shutil, subprocess, sys, numpy as np
+import json, os, re, shutil, subprocess, sys, numpy as np
 from PIL import Image, ImageFilter
 from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.join(here, '..'))
@@ -30,7 +30,12 @@ def extract(a, b):
 def matte(a, b):
     if all(os.path.exists(png(i)) for i in range(a, b)): return
     if not os.path.exists('work/matte'): run('swiftc', '-O', f'{scripts}/matte.swift', '-o', 'work/matte')
-    run('work/matte', 'batch', 'work/src', 'work/pp', a, b - 1)
+    n = b - a; at = [a + n * q // 3 for q in range(4)] if n > 45 else [a, b]                          # 三段同时抠，快一倍；抠出来的结果一样
+    P = [subprocess.Popen(['work/matte', 'batch', 'work/src', 'work/pp', str(x), str(y - 1)], stdout=subprocess.PIPE, text=True) for x, y in zip(at, at[1:])]; L = [p.communicate()[0] for p in P]
+    if any(p.returncode for p in P): sys.exit('抠像出错：\n' + ''.join(L)[-600:])
+    for x, l in list(zip(at, L))[1:]:                                                                 # 一段的开头没找到人，就用上一段的最后一帧
+        bare = {int(m) for m in re.findall(r'^0*(\d+): (?:no |cannot)', l, re.M)}
+        while x in bare: shutil.copy(png(x - 1), png(x)); x += 1
 
 def relight(k, J, x, c):
     """脸暗 12% 以上、持续 10 帧以上的地方补回去。脸一份倍数、衣服一份倍数；背后灯照亮的头发（偏黄）不动。原帧留在 work/orig"""
@@ -63,12 +68,20 @@ def measure(i):
     a = Image.open(png(i)).getchannel('A'); w, h = a.width // 4, a.height // 4; a = np.asarray(a.resize((w, h))) > 128; x0, x1 = int(w * .25), int(w * .74)
     t = np.where(a[:, x0:x1].sum(1) > 6)[0][0]; xs = np.where(a[t + 10:t + 45, x0:x1].any(0))[0]; return t * 4, (x0 + (xs[0] + xs[-1]) / 2) * 4, a.sum()
 
+def chin(J):
+    """下巴在素材的第几行：看 24 帧，取张嘴时偏低的那个数。没有 macOS 的识别就不量"""
+    sys.path.insert(0, scripts); import look
+    if not look.tool(): return None
+    h = Image.open(jpg(J[0])).height; F = [v['face'][4] * h for v in look.see([jpg(i) for i in J[::max(1, len(J) // 24)]], 'face').values() if v['face']]
+    return int(np.percentile(F, 80)) if len(F) > 3 else None
+
 for k in want:
     c = C['clips'][k]; J = [i for a, b in c['frames'] for i in range(a, b)]
     for a, b in c['frames']: extract(a, b); matte(a, b)
     with ThreadPoolExecutor(8) as ex: M = np.array(list(ex.map(measure, J)))
     ar = M[:, 2]; jump = [(i, round(float(ar[i] / ar[i - 1] - 1), 2)) for i in range(1, len(ar)) if abs(ar[i] / ar[i - 1] - 1) > .1]
     meta[k] = {'id': k, 'frames': c['frames'], 'n': c['n'], 'headX': int(np.median(M[:, 1])), 'headTop': int(np.median(M[:, 0]))}
+    if q := chin(J): meta[k]['chin'] = q
     if C.get('relight'): relight(k, J, meta[k]['headX'], C['relight'])
     run('python3', f'{scripts}/edge.py', 'work/src', 'work/pp', ','.join(f'{a}:{b}' for a, b in c['frames']), f'public/{k}.webm', '--hold', c['n'] - len(J), *([] if C.get('black') else ['--plain']), *[x for o in ('drop', 'body') if C.get(o) and (o == 'drop' or C.get('black')) for x in ('--' + o, C[o])])
     f = ';'.join(f'[0:a]atrim={a / 30:.4f}:{b / 30:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.006,afade=t=out:st={(b - a) / 30 - 0.006:.4f}:d=0.006[a{i}]' for i, (a, b) in enumerate(c['frames']))

@@ -27,7 +27,7 @@ brew install node ffmpeg
 python3 -m pip install numpy pillow
 ```
 
-**2. 抠人用的：** 苹果的命令行开发工具，不用装整个 Xcode。抠人的功能是 macOS 自带的，要 macOS 14 以上，但脚本第一次跑要先编译。
+**2. 抠人和查画面用的：** 苹果的命令行开发工具，不用装整个 Xcode。抠人和查画面的功能是 macOS 自带的，要 macOS 14 以上，但脚本第一次跑要先编译。
 
 ```bash
 xcode-select --install
@@ -49,13 +49,13 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 <table>
 <tr>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/0-self-driving-crm.mp4"><img src="docs/samples/0-self-driving-crm.webp" width="100%" alt="样片：介绍一个开源 CRM"></a><br><b>介绍一个产品</b><br>标题压在头后面，几种版式来回换</td>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/1-build-with-ai.mp4"><img src="docs/samples/1-build-with-ai.webp" width="100%" alt="样片：用 AI 搭一个 CRM"></a><br><b>用 AI 搭一个东西</b><br>下面打一句，上面长出结果</td>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/2-one-person-limit.mp4"><img src="docs/samples/2-one-person-limit.webp" width="100%" alt="样片：一个人能跟的客户有限"></a><br><b>人忙不过来</b><br>白底周历，一格一格填满</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/0-self-driving-crm.mp4"><img src="docs/samples/0-self-driving-crm.webp" width="100%" alt="样片：介绍一个开源 CRM"></a><br><b>介绍一个产品</b><br>标题压在头后面，几种版式来回换</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/1-build-with-ai.mp4"><img src="docs/samples/1-build-with-ai.webp" width="100%" alt="样片：用 AI 搭一个 CRM"></a><br><b>用 AI 搭一个东西</b><br>下面打一句，上面长出结果</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/2-one-person-limit.mp4"><img src="docs/samples/2-one-person-limit.webp" width="100%" alt="样片：一个人能跟的客户有限"></a><br><b>人忙不过来</b><br>白底周历，一格一格填满</td>
 </tr>
 <tr>
-<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/3-agentic-workflow.mp4"><img src="docs/samples/3-agentic-workflow.webp" width="100%" alt="样片：agentic workflow"></a><br><b>讲流程</b><br>节点连线，光沿着线跑</td>
-<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/4-runaway-horse.mp4"><img src="docs/samples/4-runaway-horse.webp" width="100%" alt="样片：脱缰的野马"></a><br><b>讲一个危险</b><br>彩色舞台，说到要紧的词整面墙变色</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/3-agentic-workflow.mp4"><img src="docs/samples/3-agentic-workflow.webp" width="100%" alt="样片：agentic workflow"></a><br><b>讲流程</b><br>节点连线，光沿着线跑</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/4-runaway-horse.mp4"><img src="docs/samples/4-runaway-horse.webp" width="100%" alt="样片：脱缰的野马"></a><br><b>讲一个危险</b><br>彩色舞台，说到要紧的词整面墙变色</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/5-hard-limits.mp4"><img src="docs/samples/5-hard-limits.webp" width="100%" alt="样片：硬的边界"></a><br><b>立规矩、列清单</b><br>人虚掉、卡片清楚，一条条上锁</td>
 </tr>
 </table>
@@ -103,7 +103,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 </details>
 
-**脚本和零件**：抠人、去黑边、补抠像漏掉的手、对字幕、查成片的脚本，Remotion 零件，十三条样片的完整源码，以及一份[逐帧量出来的动效表](references/motion.md)。用法都写在 [SKILL.md](SKILL.md)。
+**脚本和零件**：抠人、去黑边、补抠像漏掉的手、对字幕的脚本；自动查成片画面的脚本，字压到脸、出画、两行字碰在一起时报第几秒；Remotion 零件，十三条样片的完整源码，以及一份[逐帧量出来的动效表](references/motion.md)。用法都写在 [SKILL.md](SKILL.md)。
 
 ## 不用录像，先跑起来看看
 

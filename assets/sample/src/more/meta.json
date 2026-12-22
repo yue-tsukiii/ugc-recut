@@ -9,7 +9,8 @@
   ],
   "n": 718,
   "headX": 790,
-  "headTop": 70
+  "headTop": 70,
+  "chin": 729
  },
  "a1": {
   "id": "a1",
@@ -21,7 +22,8 @@
   ],
   "n": 1031,
   "headX": 748,
-  "headTop": 60
+  "headTop": 60,
+  "chin": 709
  },
  "a2": {
   "id": "a2",
@@ -33,7 +35,8 @@
   ],
   "n": 633,
   "headX": 792,
-  "headTop": 108
+  "headTop": 108,
+  "chin": 725
  },
  "a3": {
   "id": "a3",
@@ -45,7 +48,8 @@
   ],
   "n": 1018,
   "headX": 766,
-  "headTop": 108
+  "headTop": 108,
+  "chin": 727
  },
  "a4": {
   "id": "a4",
@@ -57,7 +61,8 @@
   ],
   "n": 408,
   "headX": 778,
-  "headTop": 56
+  "headTop": 56,
+  "chin": 731
  },
  "a5": {
   "id": "a5",
@@ -73,6 +78,7 @@
   ],
   "n": 1087,
   "headX": 768,
-  "headTop": 56
+  "headTop": 56,
+  "chin": 740
  }
 }

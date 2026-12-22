@@ -50,8 +50,9 @@ export const Person: React.FC<{ src: string; w: number; h: number; headX: number
 
 export type Cue = [number, string, ("key" | "")?]; // [秒, 词, 是不是关键词]
 /** 字幕：一次只有一小块，说到就硬切，不做动画（@bradfordmarais、@mavgpt、@lazyscaler 都是这样）。
- *  样式：shadow 白字压在人身上；ink 深色字放在浅底上；pill 灰底小条压在分界线上；block 关键词加色块；plate 每一块都垫纯色底（字压在人身上时用这个，尤其是白衣服） */
-export const Captions: React.FC<{ cues: Cue[]; end: number; from: number; y: number; x?: number; size?: number; look?: "shadow" | "ink" | "pill" | "block" | "plate"; color?: string; accent?: string; keyInk?: string; font?: string }> = ({ cues, end, from, y, x = 540, size = 84, look = "shadow", color, accent = "#F2B82E", keyInk = "#17130A", font }) => {
+ *  样式：shadow 白字压在人身上；ink 深色字放在浅底上；pill 灰底小条压在分界线上；block 关键词加色块；plate 每一块都垫纯色底（字压在人身上时用这个，尤其是白衣服）。
+ *  y 是字幕的中线。under 是下巴在画面第几行：字幕的上沿不会高过它，碰到就往下让 */
+export const Captions: React.FC<{ cues: Cue[]; end: number; from: number; y: number; x?: number; size?: number; look?: "shadow" | "ink" | "pill" | "block" | "plate"; color?: string; accent?: string; keyInk?: string; font?: string; under?: number }> = ({ cues, end, from, y, x = 540, size = 84, look = "shadow", color, accent = "#F2B82E", keyInk = "#17130A", font, under }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), at = (f + from) / fps;
   let cur: Cue | undefined; for (const c of cues) if (c[0] - 2 / fps <= at) cur = c; // 提前 2 帧，换镜头那一帧才不会留着上一句
   if (!cur || at >= end) return null;
@@ -61,7 +62,7 @@ export const Captions: React.FC<{ cues: Cue[]; end: number; from: number; y: num
     : look === "ink" ? { color: color || "#17181C" }
     : look === "block" && key ? { color: keyInk, background: accent, padding: "12px 26px 16px", borderRadius: 14 }
     : { color: color || "#fff", textShadow: "0 3px 14px rgba(0,0,0,.45), 0 0 3px rgba(0,0,0,.5)" };
-  return <div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-50%)" }}><div style={{ ...base, ...skin }}>{cur[1]}</div></div>;
+  return <div style={{ position: "absolute", left: x, top: under ?? y, transform: under === undefined ? "translate(-50%,-50%)" : `translate(-50%, max(0px, calc(${y - under}px - 50%)))` }}><div style={{ ...base, ...skin }}>{cur[1]}</div></div>;
 };
 
 /** color 必须写 6 位色值（#FFFFFF），后面要拼透明度。

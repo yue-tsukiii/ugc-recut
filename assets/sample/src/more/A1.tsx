@@ -45,7 +45,7 @@ export const A1: React.FC<{ c: Clip }> = ({ c }) => <Film c={c} bg="#14181B" hit
   <Scene a={24} b={27.0} name="标题压头后"><Bg id="code" p={code} /><HookTitle at={1} y={200} size={118}><span style={{ letterSpacing: 0 }}>第一阶段</span></HookTitle><HookTitle at={2} y={352} size={262} color="#6BE36B"><span style={{ letterSpacing: "-0.02em" }}>用 AI 搓</span></HookTitle><Me top={640} scale={1.28} push={0.04} /><Cap y={1580} /></Scene>
   <Scene a={27.0} b={30.53} name="上结果下打字"><S2 /></Scene>
   <Scene a={30.53} b={34.12} name="外包排期压头后"><S3 /></Scene>
-  <Scene a={34.12} b={36.74} name="表格铺满，人站右下"><Sheet /><Me top={1120} scale={0.84} cx={730} /><Cap y={1640} x={730} /></Scene>
+  <Scene a={34.12} b={36.74} name="表格铺满，人站右下"><Sheet /><Me top={930} scale={0.98} cx={730} /><Cap y={1620} x={730} /></Scene>
   <Scene a={36.74} b={38.61} name="推近"><Bg id="glow" p={dark} /><HookTitle at={2} y={150} size={620}>AI</HookTitle><Me top={520} scale={1.46} push={0.08} /><Cap y={1580} /></Scene>
   <Scene a={38.61} b={42.31} name="改阶段"><S6 /></Scene>
   <Scene a={42.31} b={46.82} name="接用户信息"><S7 /></Scene>

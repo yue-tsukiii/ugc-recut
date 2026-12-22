@@ -29,7 +29,7 @@ brew install node ffmpeg
 python3 -m pip install numpy pillow
 ```
 
-**2. 人物の切り抜き：** Apple のコマンドラインツール。Xcode 全体は要りません。切り抜きには macOS 14 以上の標準機能を使いますが、初回だけスクリプトのコンパイルが必要です。
+**2. 人物の切り抜きと画面のチェック：** Apple のコマンドラインツール。Xcode 全体は要りません。切り抜きと画面のチェックには macOS 14 以上の標準機能を使いますが、初回だけスクリプトのコンパイルが必要です。
 
 ```bash
 xcode-select --install
@@ -51,13 +51,13 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 <table>
 <tr>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/0-self-driving-crm.ja.mp4"><img src="docs/samples/ja/0-self-driving-crm.webp" width="100%" alt="サンプル：オープンソースのCRMを紹介"></a><br><b>製品を紹介する</b><br>頭の後ろにタイトル。レイアウトを次々に切り替えます</td>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/1-build-with-ai.ja.mp4"><img src="docs/samples/ja/1-build-with-ai.webp" width="100%" alt="サンプル：AIでCRMを作る"></a><br><b>AIで何かを作る</b><br>下に1行打つと、上に結果が出てきます</td>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/2-one-person-limit.ja.mp4"><img src="docs/samples/ja/2-one-person-limit.webp" width="100%" alt="サンプル：一人で追えるお客さんの限界"></a><br><b>一人では手が回らない</b><br>白い週間カレンダーが、一マスずつ埋まります</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/0-self-driving-crm.ja.mp4"><img src="docs/samples/ja/0-self-driving-crm.webp" width="100%" alt="サンプル：オープンソースのCRMを紹介"></a><br><b>製品を紹介する</b><br>頭の後ろにタイトル。レイアウトを次々に切り替えます</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/1-build-with-ai.ja.mp4"><img src="docs/samples/ja/1-build-with-ai.webp" width="100%" alt="サンプル：AIでCRMを作る"></a><br><b>AIで何かを作る</b><br>下に1行打つと、上に結果が出てきます</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/2-one-person-limit.ja.mp4"><img src="docs/samples/ja/2-one-person-limit.webp" width="100%" alt="サンプル：一人で追えるお客さんの限界"></a><br><b>一人では手が回らない</b><br>白い週間カレンダーが、一マスずつ埋まります</td>
 </tr>
 <tr>
-<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/3-agentic-workflow.ja.mp4"><img src="docs/samples/ja/3-agentic-workflow.webp" width="100%" alt="サンプル：エージェント型のワークフロー"></a><br><b>流れを説明する</b><br>つないだ箱の間を、光が走ります</td>
-<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/4-runaway-horse.ja.mp4"><img src="docs/samples/ja/4-runaway-horse.webp" width="100%" alt="サンプル：暴れ馬"></a><br><b>危険を伝える</b><br>カラーのステージ。大事な言葉で、壁の色が変わります</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/3-agentic-workflow.ja.mp4"><img src="docs/samples/ja/3-agentic-workflow.webp" width="100%" alt="サンプル：エージェント型のワークフロー"></a><br><b>流れを説明する</b><br>つないだ箱の間を、光が走ります</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/4-runaway-horse.ja.mp4"><img src="docs/samples/ja/4-runaway-horse.webp" width="100%" alt="サンプル：暴れ馬"></a><br><b>危険を伝える</b><br>カラーのステージ。大事な言葉で、壁の色が変わります</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/5-hard-limits.ja.mp4"><img src="docs/samples/ja/5-hard-limits.webp" width="100%" alt="サンプル：越えない線"></a><br><b>ルールやリストを見せる</b><br>人をぼかしてカードを見せ、項目に一つずつ鍵をかけます</td>
 </tr>
 </table>
@@ -105,7 +105,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 </details>
 
-**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。ほかに Remotion の部品、サンプル13本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
+**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。文字が顔にかかる、画面からはみ出す、文字どうしが重なる場所を、秒数で知らせます。ほかに Remotion の部品、サンプル13本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
 
 ## 録画がなくても試せます
 

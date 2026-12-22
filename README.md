@@ -29,7 +29,7 @@ brew install node ffmpeg
 python3 -m pip install numpy pillow
 ```
 
-**2. To cut out the person:** Apple's command line tools. You don't need all of Xcode. macOS does the cutout itself, on version 14 or later, but the script has to be compiled the first time.
+**2. To cut out the person and check the picture:** Apple's command line tools. You don't need all of Xcode. macOS does the cutout and the picture check itself, on version 14 or later, but the scripts have to be compiled the first time.
 
 ```bash
 xcode-select --install
@@ -51,13 +51,13 @@ The first six are cut from one recording, each in its own style. Click a picture
 
 <table>
 <tr>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/0-self-driving-crm.en.mp4"><img src="docs/samples/en/0-self-driving-crm.webp" width="100%" alt="Sample: introducing an open-source CRM"></a><br><b>Introduce a product</b><br>The title sits behind the head, and the layout keeps changing</td>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/1-build-with-ai.en.mp4"><img src="docs/samples/en/1-build-with-ai.webp" width="100%" alt="Sample: building a CRM with AI"></a><br><b>Build something with AI</b><br>Type a line below, and the result grows above</td>
-<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/2-one-person-limit.en.mp4"><img src="docs/samples/en/2-one-person-limit.webp" width="100%" alt="Sample: one person can only follow so many leads"></a><br><b>Too much for one person</b><br>A white week calendar fills up block by block</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/0-self-driving-crm.en.mp4"><img src="docs/samples/en/0-self-driving-crm.webp" width="100%" alt="Sample: introducing an open-source CRM"></a><br><b>Introduce a product</b><br>The title sits behind the head, and the layout keeps changing</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/1-build-with-ai.en.mp4"><img src="docs/samples/en/1-build-with-ai.webp" width="100%" alt="Sample: building a CRM with AI"></a><br><b>Build something with AI</b><br>Type a line below, and the result grows above</td>
+<td width="33%"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/2-one-person-limit.en.mp4"><img src="docs/samples/en/2-one-person-limit.webp" width="100%" alt="Sample: one person can only follow so many leads"></a><br><b>Too much for one person</b><br>A white week calendar fills up block by block</td>
 </tr>
 <tr>
-<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/3-agentic-workflow.en.mp4"><img src="docs/samples/en/3-agentic-workflow.webp" width="100%" alt="Sample: agentic workflow"></a><br><b>Explain a workflow</b><br>Connected nodes, with light running along the lines</td>
-<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/4-runaway-horse.en.mp4"><img src="docs/samples/en/4-runaway-horse.webp" width="100%" alt="Sample: runaway horse"></a><br><b>Warn about a risk</b><br>A color stage. The whole wall changes on the key word</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/3-agentic-workflow.en.mp4"><img src="docs/samples/en/3-agentic-workflow.webp" width="100%" alt="Sample: agentic workflow"></a><br><b>Explain a workflow</b><br>Connected nodes, with light running along the lines</td>
+<td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.1/4-runaway-horse.en.mp4"><img src="docs/samples/en/4-runaway-horse.webp" width="100%" alt="Sample: runaway horse"></a><br><b>Warn about a risk</b><br>A color stage. The whole wall changes on the key word</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/5-hard-limits.en.mp4"><img src="docs/samples/en/5-hard-limits.webp" width="100%" alt="Sample: hard limits"></a><br><b>Set rules, show a list</b><br>The person blurs, the card stays sharp, and each item locks</td>
 </tr>
 </table>
@@ -105,7 +105,7 @@ The people, companies, numbers and app screens in the films are made up.
 
 </details>
 
-**Scripts and parts:** cut out the person, remove dark edges, fill in hands the cutout missed, time the captions, and check the finished film. There are also Remotion parts, the full source of the thirteen samples, and a [table of motion measured frame by frame](references/motion.md) (in Chinese). [SKILL.md](SKILL.md) explains how to use them (in Chinese).
+**Scripts and parts:** cut out the person, remove dark edges, fill in hands the cutout missed, time the captions, and check the finished film: it lists the seconds where words cover the face, run off the frame or touch each other. There are also Remotion parts, the full source of the thirteen samples, and a [table of motion measured frame by frame](references/motion.md) (in Chinese). [SKILL.md](SKILL.md) explains how to use them (in Chinese).
 
 ## Try it without any footage
 
