@@ -4,6 +4,45 @@
 
 **把「真人口播 + 产品 demo」的竖屏视频，重新剪成热门短视频的样子。** 一个 Claude Code skill。
 
+## 装上
+
+```bash
+git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
+```
+
+然后在 Claude Code 里直接说：
+
+- 「这条口播帮我重剪一下，参考热门视频的样子」
+- 「这段 5 分钟的录音剪成几条，每条换一种样式」
+- 「纯色背景一般有哪些？除了网格还有什么代码背景？」
+
+<details><summary><b>第一次用，先装这几样：Node、ffmpeg、苹果命令行工具、whisper.cpp</b></summary>
+
+命令按 Mac 写，用 [Homebrew](https://brew.sh) 装。已经有的跳过。
+
+**1. 出片用的：** Node 20 以上、ffmpeg、Python 3 的两个库。
+
+```bash
+brew install node ffmpeg
+python3 -m pip install numpy pillow
+```
+
+**2. 抠人用的：** 苹果的命令行开发工具，不用装整个 Xcode。抠人的功能是 macOS 自带的，要 macOS 14 以上，但脚本第一次跑要先编译。
+
+```bash
+xcode-select --install
+```
+
+**3. 听口播、对字幕用的：** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 和一个约 570 MB 的模型。已经有每个词的时间，这一步可以跳过。
+
+```bash
+brew install whisper.cpp
+mkdir -p ~/.cache/whisper-cpp
+curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+```
+
+</details>
+
 ## 剪出来是这样
 
 六条都是从同一段录音剪的，每条一种样子。点图看完整的片子，有声音。
@@ -33,43 +72,6 @@
 </table>
 
 片子里的人名、公司、数字和软件界面都是编的。
-
-## 装上
-
-```bash
-git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
-```
-
-然后在 Claude Code 里直接说：
-
-- 「这条口播帮我重剪一下，参考热门视频的样子」
-- 「这段 5 分钟的录音剪成几条，每条换一种样式」
-- 「纯色背景一般有哪些？除了网格还有什么代码背景？」
-
-### 要先装的东西
-
-命令按 Mac 写，用 [Homebrew](https://brew.sh) 装。已经有的跳过。
-
-**1. 出片用的：** Node 20 以上、ffmpeg、Python 3 的两个库。
-
-```bash
-brew install node ffmpeg
-python3 -m pip install numpy pillow
-```
-
-**2. 抠人用的：** 苹果的命令行开发工具，不用装整个 Xcode。抠人的功能是 macOS 自带的，要 macOS 14 以上，但脚本第一次跑要先编译。
-
-```bash
-xcode-select --install
-```
-
-**3. 听口播、对字幕用的：** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 和一个约 570 MB 的模型。已经有每个词的时间，这一步可以跳过。
-
-```bash
-brew install whisper.cpp
-mkdir -p ~/.cache/whisper-cpp
-curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
-```
 
 ## 里面有什么
 

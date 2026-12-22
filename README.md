@@ -4,6 +4,47 @@ English · [中文](README.zh.md) · [日本語](README.ja.md)
 
 **Recut a talking-head + product-demo video so it looks like the vertical videos that do well.** A Claude Code skill.
 
+## Install
+
+```bash
+git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
+```
+
+Then just ask Claude Code:
+
+- "Recut this talking-head video to look like popular short videos"
+- "Cut this 5-minute recording into several videos, each in a different style"
+- "Which solid backgrounds are common? What code-drawn backgrounds are there besides grids?"
+
+The skill's own instructions are written in Chinese. You can talk to Claude in any language.
+
+<details><summary><b>First time? Install these first: Node, ffmpeg, Apple's command line tools, whisper.cpp</b></summary>
+
+The commands are for a Mac and use [Homebrew](https://brew.sh). Skip anything you already have.
+
+**1. To render video:** Node 20 or later, ffmpeg, and two Python 3 libraries.
+
+```bash
+brew install node ffmpeg
+python3 -m pip install numpy pillow
+```
+
+**2. To cut out the person:** Apple's command line tools. You don't need all of Xcode. macOS does the cutout itself, on version 14 or later, but the script has to be compiled the first time.
+
+```bash
+xcode-select --install
+```
+
+**3. To transcribe speech and time the captions:** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and a model of about 570 MB. Skip this if you already have the time of every word.
+
+```bash
+brew install whisper.cpp
+mkdir -p ~/.cache/whisper-cpp
+curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+```
+
+</details>
+
 ## What it makes
 
 The first six are cut from one recording, each in its own style. Click a picture to watch the full film with sound. The voice is Chinese; the captions and everything on screen are in English.
@@ -33,45 +74,6 @@ The first six are cut from one recording, each in its own style. Click a picture
 </table>
 
 The people, companies, numbers and app screens in the films are made up.
-
-## Install
-
-```bash
-git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
-```
-
-Then just ask Claude Code:
-
-- "Recut this talking-head video to look like popular short videos"
-- "Cut this 5-minute recording into several videos, each in a different style"
-- "Which solid backgrounds are common? What code-drawn backgrounds are there besides grids?"
-
-The skill's own instructions are written in Chinese. You can talk to Claude in any language.
-
-### What you need first
-
-The commands are for a Mac and use [Homebrew](https://brew.sh). Skip anything you already have.
-
-**1. To render video:** Node 20 or later, ffmpeg, and two Python 3 libraries.
-
-```bash
-brew install node ffmpeg
-python3 -m pip install numpy pillow
-```
-
-**2. To cut out the person:** Apple's command line tools. You don't need all of Xcode. macOS does the cutout itself, on version 14 or later, but the script has to be compiled the first time.
-
-```bash
-xcode-select --install
-```
-
-**3. To transcribe speech and time the captions:** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and a model of about 570 MB. Skip this if you already have the time of every word.
-
-```bash
-brew install whisper.cpp
-mkdir -p ~/.cache/whisper-cpp
-curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
-```
 
 ## What's inside
 

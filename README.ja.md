@@ -4,6 +4,47 @@
 
 **カメラに向かって話す動画と製品デモを、よく見られている縦型ショート動画のように編集し直します。** Claude Code の skill です。
 
+## インストール
+
+```bash
+git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
+```
+
+あとは Claude Code に、そのまま頼みます。
+
+- 「このトーク動画を、人気のショート動画のように編集し直して」
+- 「この5分の録音を何本かに分けて、1本ずつ違う見た目にして」
+- 「無地の背景はどんなものがよく使われる？ グリッド以外に、コードで描ける背景は？」
+
+skill の説明は中国語で書いていますが、Claude には日本語で頼めます。
+
+<details><summary><b>初めて使うときに入れておくもの：Node、ffmpeg、Apple のコマンドラインツール、whisper.cpp</b></summary>
+
+コマンドは Mac 用で、[Homebrew](https://brew.sh) を使います。すでに入っているものは飛ばしてください。
+
+**1. 動画の書き出し：** Node 20 以上、ffmpeg、Python 3 のライブラリ2つ。
+
+```bash
+brew install node ffmpeg
+python3 -m pip install numpy pillow
+```
+
+**2. 人物の切り抜き：** Apple のコマンドラインツール。Xcode 全体は要りません。切り抜きには macOS 14 以上の標準機能を使いますが、初回だけスクリプトのコンパイルが必要です。
+
+```bash
+xcode-select --install
+```
+
+**3. 文字起こしと字幕のタイミング合わせ：** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) と、約570 MB のモデル。単語ごとの時刻がすでにあれば、飛ばせます。
+
+```bash
+brew install whisper.cpp
+mkdir -p ~/.cache/whisper-cpp
+curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+```
+
+</details>
+
 ## できあがりの例
 
 最初の6本は同じ録音から作り、見た目を1本ずつ変えています。画像を押すと、音声つきの動画が見られます。音声は中国語で、字幕と画面の文字は日本語です。
@@ -33,45 +74,6 @@
 </table>
 
 動画に出てくる人名、会社名、数字、アプリの画面は架空のものです。
-
-## インストール
-
-```bash
-git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
-```
-
-あとは Claude Code に、そのまま頼みます。
-
-- 「このトーク動画を、人気のショート動画のように編集し直して」
-- 「この5分の録音を何本かに分けて、1本ずつ違う見た目にして」
-- 「無地の背景はどんなものがよく使われる？ グリッド以外に、コードで描ける背景は？」
-
-skill の説明は中国語で書いていますが、Claude には日本語で頼めます。
-
-### 先に入れておくもの
-
-コマンドは Mac 用で、[Homebrew](https://brew.sh) を使います。すでに入っているものは飛ばしてください。
-
-**1. 動画の書き出し：** Node 20 以上、ffmpeg、Python 3 のライブラリ2つ。
-
-```bash
-brew install node ffmpeg
-python3 -m pip install numpy pillow
-```
-
-**2. 人物の切り抜き：** Apple のコマンドラインツール。Xcode 全体は要りません。切り抜きには macOS 14 以上の標準機能を使いますが、初回だけスクリプトのコンパイルが必要です。
-
-```bash
-xcode-select --install
-```
-
-**3. 文字起こしと字幕のタイミング合わせ：** [whisper.cpp](https://github.com/ggml-org/whisper.cpp) と、約570 MB のモデル。単語ごとの時刻がすでにあれば、飛ばせます。
-
-```bash
-brew install whisper.cpp
-mkdir -p ~/.cache/whisper-cpp
-curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
-```
 
 ## 入っているもの
 
