@@ -1,6 +1,6 @@
 // 真人 + demo 的 Remotion 零件。和 bg.js 放在一起用：把整个 assets/kit/ 复制到项目的 src/kit/ 下。
 import React, { useLayoutEffect, useRef } from "react";
-import { AbsoluteFill, Easing, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, Easing, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 // @ts-ignore 纯 JS，没有类型
 import { drawBg, PALETTES } from "./bg.js";
 
@@ -11,6 +11,20 @@ export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as 
 export const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 /** 卡片弹出来：0.92 → 1，3 帧（@mavgpt 的结果卡就是这样） */
 export const pop = (f: number, at: number) => (f < at ? 0 : interpolate(f, [at, at + 3], [0.92, 1], clamp));
+
+/** 四种字。size 是和黑体看起来一样大时要乘的倍数。一条片子大标题用一种、字幕用黑体；什么时候用哪种见 SKILL.md */
+export const FONTS = {
+  hei: { font: "'Inter Variable', Inter, 'PingFang SC', sans-serif", weight: 800, size: 1, track: "-0.05em" },      // 黑体：默认
+  song: { font: "'Songti SC', serif", weight: 900, size: 1, track: "-0.02em" },                                     // 粗宋
+  fat: { font: "'Fat', 'Inter Variable', 'PingFang SC', sans-serif", weight: 900, size: 1, track: "-0.06em" },                // 思源黑体最粗的一档，立体大字用，先 loadFat()
+  mono: { font: "'Geist Mono Variable', 'Geist Mono', Menlo, 'PingFang SC', monospace", weight: 700, size: 0.92, track: "-0.06em" }, // 等宽，只给英文和代码
+} as const;
+export type FontId = keyof typeof FONTS;
+
+/** 立体大字的粗字体：assets/kit/fonts/heavy.woff（思源黑体最粗一档裁出来的常用字，OFL 许可）放进 public/fonts/，在 index.tsx 里调用一次 */
+/** 在画布上写字的零件（warp.tsx 的 Warp）要等字体到了再画 */
+export const fatFont = { ok: false, wait: [] as (() => void)[] };
+export const loadFat = () => { if (typeof document === "undefined") return; const h = delayRender("粗黑体"); new FontFace("Fat", `url(${staticFile("fonts/heavy.woff")})`).load().then(q => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(q); fatFont.ok = true; fatFont.wait.splice(0).forEach((w) => w()); continueRender(h); }); };
 
 /** 代码背景。id 见 bg.js 的 BACKGROUNDS；offset 让同一种背景在不同镜头里接着动，不从头来 */
 export const Bg: React.FC<{ id: string; p: Pal; offset?: number; style?: React.CSSProperties }> = ({ id, p, offset = 0, style }) => {
@@ -46,7 +60,7 @@ export const Captions: React.FC<{ cues: Cue[]; end: number; from: number; y: num
 
 /** color 必须写 6 位色值（#FFFFFF），后面要拼透明度。
  *  压在头后面的大标题：5 帧淡进来，字从上往下稍微变淡（@bradfordmarais）。放在 Bg 和 Person 中间 */
-export const HookTitle: React.FC<{ at: number; y: number; size: number; children: React.ReactNode; color?: string; blur?: boolean }> = ({ at, y, size, children, color = "#FFFFFF", blur = true }) => {
-  const f = useCurrentFrame(), k = interpolate(f, [at, at + 5], [0, 1], clamp);
-  return <div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", whiteSpace: "nowrap", fontFamily: "'Inter Variable', Inter, 'PingFang SC', sans-serif", fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: "-0.05em", opacity: k, filter: blur && k < 1 ? `blur(${(1 - k) * 14}px)` : undefined, backgroundImage: `linear-gradient(180deg, ${color} 45%, ${color}99 100%)`, WebkitBackgroundClip: "text", color: "transparent", paddingBottom: size * 0.12 }}>{children}</div>;
+export const HookTitle: React.FC<{ at: number; y: number; size: number; children: React.ReactNode; color?: string; blur?: boolean; font?: FontId }> = ({ at, y, size, children, color = "#FFFFFF", blur = true, font = "hei" }) => {
+  const f = useCurrentFrame(), T = FONTS[font], k = interpolate(f, [at, at + 5], [0, 1], clamp);
+  return <div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", whiteSpace: "nowrap", fontFamily: T.font, fontWeight: T.weight, fontSize: size * T.size, lineHeight: 1, letterSpacing: T.track, opacity: k, filter: blur && k < 1 ? `blur(${(1 - k) * 14}px)` : undefined, backgroundImage: `linear-gradient(180deg, ${color} 45%, ${color}99 100%)`, WebkitBackgroundClip: "text", color: "transparent", paddingBottom: size * 0.12 }}>{children}</div>;
 };

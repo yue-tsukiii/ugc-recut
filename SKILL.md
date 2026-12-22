@@ -1,6 +1,6 @@
 ---
 name: ugc-recut
-description: 把「真人口播 + 产品 demo」的竖屏视频重新剪成热门短视频的样子。里面有 14 种纯色底、23 种会动的代码背景（彩色舞台、虚线网格、流程连线、图标暗纹、粒子球等）、19 种真人 + demo 的版式，大部分照 Instagram 上的热门视频量出来，还有抠像、对字幕的脚本、能直接用的 Remotion 零件和六条样片的源码。Use this whenever the user wants to recut, restyle or repackage a talking-head + demo / UGC vertical video for Reels, TikTok, Shorts or 小红书 (真人+demo、recut、重剪、换个样式、UGC、口播加录屏、参考热门视频), cut one long recording into several clips, or asks which backgrounds or layouts viral reels use (纯色背景、代码背景、网格以外的背景、layout、版式) — even if they don't name this skill.
+description: 把「真人口播 + 产品 demo」的竖屏视频重新剪成热门短视频的样子。里面有 17 种纯色底、28 种会动的代码背景（彩色舞台、虚线网格、流程连线、图标暗纹、粒子球等）、30 种真人 + demo 的版式，大部分照 Instagram 上的热门视频量出来，还有抠像、对字幕的脚本、能直接用的 Remotion 零件和十条样片的源码。Use this whenever the user wants to recut, restyle or repackage a talking-head + demo / UGC vertical video for Reels, TikTok, Shorts or 小红书 (真人+demo、recut、重剪、换个样式、UGC、口播加录屏、参考热门视频), cut one long recording into several clips, or asks which backgrounds or layouts viral reels use (纯色背景、代码背景、网格以外的背景、layout、版式) — even if they don't name this skill.
 ---
 
 # 真人 + demo 重剪
@@ -13,20 +13,28 @@ description: 把「真人口播 + 产品 demo」的竖屏视频重新剪成热�
 
 | 文件 | 内容 |
 |---|---|
-| `assets/kit/bg.js` | 14 种纯色底（色值、谁在用）、23 种代码背景、配色。`drawBg(ctx, id, W, H, t, 配色)`，网页、图片、Remotion 都能用 |
-| `assets/kit/layouts.js` | 19 种版式，位置都是占画面的比例；`layoutSvg` 能画成示意图 |
+| `assets/kit/bg.js` | 17 种纯色底（色值、谁在用）、28 种代码背景、配色。`drawBg(ctx, id, W, H, t, 配色)`，网页、图片、Remotion 都能用 |
+| `assets/kit/layouts.js` | 30 种版式，位置都是占画面的比例；`layoutSvg` 能画成示意图 |
 | `assets/kit/kit.tsx` | Remotion 零件：`Bg` 背景、`Person` 抠好的人、`Captions` 字幕、`HookTitle` 压在头后面的大字 |
-| `assets/sample/` | 六条样片的源码，照着改最快。`src/Film.tsx` 是第一条；`src/more/` 是从同一段录音剪出来的五条，各一种样子，共用 `parts.tsx` 里的零件（人、字幕、白卡片、打字、勾、锁、鼠标） |
+| `assets/kit/moves.js` | **37 种动效的总表**：什么时候用、零件在哪、照哪条片子做的。选动效先看它，再打开原片链接 |
+| `assets/kit/moves.tsx` | `Orbit` 绕着人转进来的字、`NumberBehind` 半透明编号、`KeyWord` 流光大字、`PersonWindow` 头伸出框、`Swap` 换内容、`Sweep` 刷颜色、`Deck3D` 立体卡片、`PushUp` 往上推、`FlashCut` 闪一下 |
+| `assets/kit/space.tsx` | 有远近的空间：`Space` 镜头、`Word3` 会虚会实的字、`Ribbon` 从头后面绕到身前的飘带、`PathText` 贴着飘带走的字 |
+| `assets/kit/lists.tsx` | 讲一堆东西：`CardPile` 卡片甩满、`FanDeck` 色卡一张张翻、`StrokeBar` 一道光变成色条、`FlowFocus` 说到哪里哪里亮 |
+| `assets/kit/scene.tsx` | 字长在画面里：`FaceFrame` 脸上打框、`BlobWipe` 色块涌过来、`Silhouette` 剪影、`FlashCuts` 开头快切、`NumberFold` 编号页翻开、`HubOrbit` 标签绕圈、`ScanDoc` 一道光扫稿子、`WideClip` 横素材放竖屏 |
+| `assets/kit/type3d.tsx` | **立体大字，大标题用它**：`Stage3` 镜头，`Line3` 一行、`Ring` 绕身体一圈、`Arch` 立在头后、`Halo` 绕着头、`Floor3` 倒在地上，`Table` 桌子、`Ground` 地面、`Slab` 有厚度的手机。先把 `fonts/heavy.woff` 放进 `public/fonts/`，在 `index.tsx` 里调一次 `loadFat()` |
+| `assets/kit/warp.tsx` | **一句话边说边搭起来**：`Warp` 真的弯了的大字（`pixel` 从色块长出来）、`Say` 小字、`Whip` 甩进来、`Flow` 字里颜色在流、`BlockWipe` 方块换场、`Thread` 光线串图标、`ArcArrow` 弧线箭头、`Den` 晚上的房间 |
+| `docs/moves/` | 每个动效做出来的五格 |
+| `assets/sample/` | 样片的源码。动效多的看 `src/more/Moves.tsx`，讲合集的看 `Lists.tsx`，字绕着人、编号页、换场的看 `Scenes.tsx`，字在人身边搭起来的看 `Build.tsx`。前六条，照着改最快。`src/Film.tsx` 是第一条；`src/more/` 是从同一段录音剪出来的五条，各一种样子，共用 `parts.tsx` 里的零件（人、字幕、白卡片、打字、勾、锁、鼠标） |
 | `assets/sample/tools/` | `build.py` 从录像做出每条要的素材；`holes.py` 数抠像漏了多少帧；`check.py` 查成片；`placeholder.py` 画占位素材 |
 | `scripts/matte.swift` | 抠人（macOS 自带的 Vision，要 macOS 14 以上） |
 | `scripts/edge.py` | 去黑边、去掉没抠干净的背景，压成透明视频 |
 | `scripts/cues.mjs` | 把一个词一个词的时间并成一小块一小块的字幕 |
-| `scripts/boards.mjs` | 把底色、背景、版式画成三张总览图 |
+| `scripts/boards.mjs` | 把底色、背景、版式、动效画成四张总览图 |
 | `scripts/frame-sheet.js` | 在浏览器里拆一条视频：抽帧、看动效、取色 |
 | `references/motion.md` | 动效逐帧的数。写动画之前读 |
 | `references/sources.md` | 每种样式来自哪条片子，带链接 |
 
-用户想看有哪些样式时，跑这个，把三张图给用户看：
+用户想看有哪些样式时，跑这个，把四张图给用户看：
 
 ```bash
 node <skill>/scripts/boards.mjs <输出目录>
@@ -44,7 +52,10 @@ node <skill>/scripts/boards.mjs <输出目录>
 | 自动化、流程 | 人站在流程图前 | 流程连线（`empty: true` 只要画布，节点自己画） |
 | 新闻、数据、证据 | 卡片夹在人和墙之间 | 彩色舞台、砖红 |
 | 开源、写代码 | 上结果下代码，或大字在身后 | 代码滚动、编辑器黑 |
-| 一条片讲很多个 | 左清单右预览、标题 + 卡片 + 小人窗 | 两段渐变、纯黑 |
+| 一条片讲很多个 | 左清单右预览、标题 + 卡片 + 小人窗、卡片甩满、色卡一张张翻 | 两段渐变、纯黑 |
+| 开头一句狠话、报一个数字 | 字放在空间里、字绕着身体，字用立体的 | 光幕、影棚渐变 |
+| 两分钟以上，分段 | 章节页、编号页接示意图 | 百叶窗影子、白台子 |
+| 只有横着拍的画面 | 横素材放竖屏 | 自己虚掉当底 |
 
 **一段长录音剪成好几条**时，每条只讲一件事，样子也各用一种，别一个模板套到底。样片里的五种：
 
@@ -57,6 +68,8 @@ node <skill>/scripts/boards.mjs <输出目录>
 | 立规矩、列清单 | 石色底，人虚掉、卡片清楚；清单一条条填上再上锁 | `A5.tsx` |
 
 **颜色只用一家。** 要干净、现代：一个底色系，一个点缀色，界面用白。背景换种类，不换色系。彩色舞台可以换墙的颜色，但只在整条片都用它时才换。
+
+**动效挑两三种，别全用上。** 一条片子里：绕着人的字最多两句，换场的色块最多两次，剪影、色条各一次。半透明的字后面要有东西可透，纯色底上看不出来。
 
 不要：
 - 贴纸白边、漫画字、综艺花字。抠像边上不要留白边或黑边。

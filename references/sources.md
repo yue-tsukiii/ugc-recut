@@ -33,6 +33,32 @@
 | [@aiconstantly](https://www.instagram.com/reel/DgRl0DwMXx9/) | 2026-11-27 | — | 灰褐底演步骤 |
 | [@acknowledge.ai](https://www.instagram.com/reel/DgGb4_Fxx9l/) | 2026-11-23 | — | 纯黑底 |
 
+### 2026-12-22 补的 19 条
+
+页面上没有播放量，下面是当天看到的点赞和评论。
+
+| 链接 | 点赞 / 评论 | 学了什么 |
+|---|---|---|
+| [@hypervisuals.in](https://www.instagram.com/reel/DhNBZDsSfpk/) | 2.1 万 / 673 | 字放在空间里、绕着人转的字、流光大字 |
+| [@nick_saraev](https://www.instagram.com/reel/DhGAIhSh5Pq/) | 2461 / 3505 | 头伸出框、标题往上翻、卡片往左推、荧光笔 |
+| [@sanji.chien](https://www.instagram.com/reel/Dg82eR0tc0L/) | 1578 / 2217 | 光幕、立体卡片、往上推 |
+| [@swerikcodes](https://www.instagram.com/reel/DgfcKwZBUNG/) | 907 / 311 | 半透明编号压头后、切镜头闪一下 |
+| [@swerikcodes](https://www.instagram.com/reel/DhOSawBiejk/) | 514 / 41 | 大格子、蓝色选中框、讲一条换一种底色 |
+| [@artem.novitckii](https://www.instagram.com/reel/DhNirg5qY40/) | 4906 / 1596 | 色卡裂开、一张张翻，编号和分类跟着换色；没有真人，37 秒讲 19 个 |
+| [@nateherkai](https://www.instagram.com/reel/DhISLlpB2Xg/) | 1043 / 731 | 卡片甩满屏、小黑条计数；46 秒讲 14 个，让人留言要链接 |
+| [@olivermerrick___](https://www.instagram.com/reel/DhNM9kLSgaR/) | 1013 / 1088 | 12 秒一张图循环，不说话；讲用 AI 批量做广告 |
+| [@gannon.meyer](https://www.instagram.com/reel/DgJkcdYg-hg/) | 893 / 33 | 章节页、百叶窗影子、说到哪里哪里亮 |
+| [@imzache](https://www.instagram.com/reel/DhCIpzkh5HB/) | 552 / 35 | 一道光变成色条、近处的字虚掉 |
+| [@joelvanbeekfilms](https://www.instagram.com/reel/Dd9PrsVOAb5/) | 4848 / 101 | 字绕着身体、脸上打框、色块涌过来、剪影；25 秒报一年的成绩 |
+| [@visualsmisic](https://www.instagram.com/reel/DgivLJRMhw5/) | 4233 / 1113 | 字躺在地上、字绕着人；横屏 4:3，画面大多是 AI 生成的 |
+| [@longevitypenguin](https://www.instagram.com/reel/Dg7jo2Wx7n2/) | 1176 / 715 | 开头快切、编号页翻开、标签绕圈、一道光扫稿子；讲用 AI 做内容的一整套 |
+| [@raystonheem](https://www.instagram.com/reel/DhNRn9_yU1d/) | 137 / 29 | 横素材放竖屏、分段换宋体；用七个晚上帮家里的小店开张，按天讲 |
+| [@johnbucog](https://www.instagram.com/reel/DePG8Iquotn/) | 1.6万 / 7938 | 弯的大字、色块长成字、方块换场、光线串图标；35 秒讲 AI 做视频的工具，横屏 4:3 |
+| [@joshiscohen](https://www.instagram.com/reel/Dd76h-2RpSv/) | 5436 / 611 | 大小字咬成一块甩进来，字里颜色在流；边走边说 |
+| [@bellucciproduction](https://www.instagram.com/reel/DeNBfUOvbSB/) | 4096 / 169 | 年份之间的弧线箭头、头后面两行叠字换词 |
+| [@romancurated](https://www.instagram.com/reel/Dgxce3YvkyB/) | 1564 / 124 | 蓝色弯字、手绘黄边、贴纸拼贴（后两样没做）；横屏 4:3 |
+| [@raystonheem](https://www.instagram.com/reel/DhHs7A9SpdY/) | 115 / 28 | 坐着讲新闻：胸前放标题，刷一道橙色，坏消息整个变灰 |
+
 ## 日语
 
 | 链接 | 学了什么 |

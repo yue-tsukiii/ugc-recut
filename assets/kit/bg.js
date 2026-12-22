@@ -3,7 +3,7 @@
 // 同一个 t 永远画出同一张图，所以 Remotion 逐帧渲染、网页预览、导出图片用的是同一份代码。
 // 尺寸都按 1080 宽来写，用 u = W / 1080 换算。
 
-// ---------- 纯色底（seen = 在谁的片子里见过，链接见 references/sources.md） ----------
+// ---------- 纯色底（seen = 在哪条原片里量到的，播放量截至 2026-12-18） ----------
 export const SOLIDS = [
   // 深色
   { id: "black", name: "纯黑", hex: "#000000", dark: true, seen: "@acknowledge.ai；@benkimball.ai", use: "截图、梗图、终端感" },
@@ -11,11 +11,14 @@ export const SOLIDS = [
   { id: "warmblack", name: "暖黑", hex: "#0A090B", dark: true, seen: "@pedrambuilds", use: "发光卡片、碎片特效" },
   { id: "editor", name: "编辑器黑", hex: "#181D20", dark: true, seen: "@chrisoh.zip；@agent_guy_himanshu", use: "下半屏放代码、流程图" },
   { id: "navy", name: "深蓝", hex: "#13233F", dark: true, seen: "@aadit.yaai", use: "比黑更清爽，白色窗口很跳" },
+  { id: "canvasdark", name: "深夜蓝", hex: "#090E21", dark: true, seen: "@swerikcodes", use: "头伸出框的版式，和画布灰轮着用" },
   { id: "graphite", name: "石墨灰", hex: "#26282C", dark: true, seen: "@hakase5974", use: "顶部常驻标题栏" },
   // 浅色
   { id: "white", name: "界面白", hex: "#FCFCFC", dark: false, seen: "@bradfordmarais；@mavgpt", use: "界面直接铺满，没有边框" },
   { id: "warmwhite", name: "暖白", hex: "#FAF8F6", dark: false, seen: "@bradfordmarais；@mavgpt", use: "中间只放一个图标或手机" },
   { id: "cream", name: "奶油色", hex: "#FBF5E9", dark: false, seen: "@itsmariahbrunner", use: "从真人切出来看界面的那几秒" },
+  { id: "ivory", name: "米白", hex: "#F6F5F0", dark: false, seen: "@nick_saraev", use: "配黑字黑标签，再铺一层很淡的格子" },
+  { id: "canvas", name: "画布灰", hex: "#EFF1F5", dark: false, seen: "@swerikcodes", use: "像设计软件的画布，配蓝色选中框" },
   { id: "stone", name: "灰褐", hex: "#BFBCB4", dark: false, seen: "@aiconstantly", use: "小图画演步骤，白卡片放上去很干净" },
   { id: "mist", name: "浅蓝灰", hex: "#E7EDF3", dark: false, seen: "@etra.management", use: "扁平小人、流程图解" },
   // 有颜色的
@@ -59,6 +62,56 @@ D.grid = (c, W, H, t, p) => {
   for (let x = o; x < W; x += s) { c.moveTo(x, 0); c.lineTo(x, H); }
   for (let y = o; y < H; y += s) { c.moveTo(0, y); c.lineTo(W, y); }
   c.stroke();
+};
+
+// 大格子：@swerikcodes 实测格子 216 px（一行正好 5 格），线很淡，像设计软件的画布
+D.biggrid = (c, W, H, t, p) => {
+  const u = W / 1080, s = (p.cell || 216) * u;
+  fill(c, W, H, p.bg);
+  c.lineWidth = Math.max(1, 1.5 * u); c.strokeStyle = alpha(p.ink, isDark(p.bg) ? 0.07 : 0.055);
+  c.beginPath();
+  for (let x = 0; x <= W; x += s) { c.moveTo(x, 0); c.lineTo(x, H); }
+  for (let y = H % s; y < H; y += s) { c.moveTo(0, y); c.lineTo(W, y); }
+  c.stroke();
+};
+
+// 光幕：@sanji.chien，光从顶上照下来，一道道竖着的褶子慢慢晃，底下几乎是黑的
+D.curtain = (c, W, H, t, p) => {
+  const g = c.createLinearGradient(0, 0, 0, H);
+  [[0, 0], [0.17, 0.2], [0.34, 0.45], [0.66, 0.68], [0.86, 0.9], [1, 1]].forEach(([y, k]) => g.addColorStop(y, mix(p.accent, p.bg, k)));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const n = 108, w = W / n;
+  for (let i = 0; i < n; i++) {
+    const x = i / n, v = Math.sin(x * 17 + t * 0.5) * 0.5 + Math.sin(x * 41 - t * 0.35 + 1.3) * 0.32 + Math.sin(x * 83 + t * 0.6) * 0.18;
+    const f = c.createLinearGradient(0, 0, 0, H * 0.8), col = v > 0 ? mix(p.accent, "#FFFFFF", 0.45) : p.bg, a = Math.abs(v) * (v > 0 ? 0.3 : 0.42);
+    f.addColorStop(0, alpha(col, a)); f.addColorStop(1, alpha(col, 0)); c.fillStyle = f; const x0 = Math.round(i * w); c.fillRect(x0, 0, Math.round((i + 1) * w) - x0, H * 0.8);
+  }
+};
+
+// 百叶窗影子：@gannon.meyer 的章节页，蓝纸、细格子，一片百叶窗的影子斜着落下来，慢慢移
+D.blinds = (c, W, H, t, p) => {
+  const u = W / 1080; fill(c, W, H, p.bg);
+  const g = c.createLinearGradient(W * 0.1, 0, W, H); g.addColorStop(0, alpha(p.accent, 0.55)); g.addColorStop(0.55, alpha(p.accent, 0.3)); g.addColorStop(1, alpha(p.accent, 0.05)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(W * 0.5, H * 0.18); c.rotate(0.5); const s = 74 * u, off = Math.sin(t * 0.35) * 26 * u;
+  for (let i = -16; i < 16; i++) { const y = i * s + off, l = c.createLinearGradient(-W, 0, W, 0); l.addColorStop(0, alpha("#EAF4FF", 0.34)); l.addColorStop(0.62, alpha("#EAF4FF", 0.16)); l.addColorStop(1, alpha("#EAF4FF", 0)); c.fillStyle = l;
+    for (let k = 0; k < 5; k++) { c.globalAlpha = 0.2; c.fillRect(-W * 1.3, y + k * 2.2 * u, W * 2.6, s * 0.56 - k * 4.4 * u); } }
+  c.restore(); c.globalAlpha = 1;
+  c.strokeStyle = alpha("#FFFFFF", 0.17); c.lineWidth = Math.max(1, 1.4 * u); c.beginPath(); const q = (p.cell || 90) * u;
+  for (let x = q / 2; x < W; x += q) { c.moveTo(x, 0); c.lineTo(x + 6 * u, H); } for (let y = q / 2; y < H; y += q) { c.moveTo(0, y); c.lineTo(W, y - 5 * u); } c.stroke();
+};
+
+// 白台子：@longevitypenguin，中间一大片干净的暖白，只有四个角压着灰，图标和卡片放在中间很跳
+D.halo = (c, W, H, t, p) => {
+  fill(c, W, H, p.bg); const b = 1 + 0.015 * Math.sin(t * 0.8); c.save(); c.translate(W / 2, H * 0.5); c.scale(W * 0.86 * b, H * 0.545 * b);
+  const g = c.createRadialGradient(0, 0, 0.72, 0, 0, 1.32); g.addColorStop(0, alpha(p.shade || "#2B2926", 0)); g.addColorStop(0.35, alpha(p.shade || "#2B2926", 0.16)); g.addColorStop(0.7, alpha(p.shade || "#2B2926", 0.55)); g.addColorStop(1, alpha(p.shade || "#2B2926", 0.8));
+  c.fillStyle = g; c.fillRect(-2, -2, 4, 4); c.restore();
+};
+
+// 一块颜色 + 顶光 + 很淡的格子：@joelvanbeekfilms 的红底，只放一两个大词
+D.poster = (c, W, H, t, p) => {
+  const u = W / 1080; fill(c, W, H, mix(p.bg, "#000000", 0.26)); c.save(); c.translate(W * (0.5 + 0.02 * Math.sin(t)), H * 0.5); c.scale(W * 0.62, H * 0.62);
+  const g = c.createRadialGradient(0, 0, 0.25, 0, 0, 1); g.addColorStop(0, p.bg); g.addColorStop(0.55, alpha(p.bg, 0.86)); g.addColorStop(1, alpha(p.bg, 0)); c.fillStyle = g; c.fillRect(-2, -2, 4, 4); c.restore();
+  c.strokeStyle = alpha("#000000", 0.09); c.lineWidth = Math.max(1, 1.5 * u); c.beginPath(); for (let x = 90 * u; x < W; x += 180 * u) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = 60 * u; y < H; y += 180 * u) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke();
 };
 
 // 两段渐变：@awakpenn 上 35% 是白，到 65% 变成满色，下面一直是满色
@@ -328,13 +381,18 @@ D.halftone = (c, W, H, t, p) => {
 
 // id、名字、在哪见过、什么时候用。seen 为空 = 量过的原片里没有，是补充的；jp = 日语视频里的，排在后面。
 export const BACKGROUNDS = [
+  { id: "curtain", name: "光幕", seen: "@sanji.chien", use: "立体卡片一张张走过来，数「第几步」", pal: "curtain" },
+  { id: "blinds", name: "百叶窗影子", seen: "@gannon.meyer", use: "章节页「01 某某」，两三秒", pal: "blinds" },
+  { id: "halo", name: "白台子", seen: "@longevitypenguin", use: "图标、文档、几个标签摆在中间讲", pal: "halo" },
+  { id: "poster", name: "色块 + 顶光", seen: "@joelvanbeekfilms", use: "只放一两个大词，一两秒", pal: "poster" },
+  { id: "biggrid", name: "大格子", seen: "@swerikcodes；@nick_saraev", use: "头伸出框的那种版式，垫在最底下", pal: "canvas" },
   { id: "stage", name: "彩色舞台", seen: "@thealexyorgov", use: "一段一个颜色，没有真人也不单调", pal: "stageblue" },
   { id: "dotgrid", name: "虚线网格", seen: "@felixbravoai", use: "上半屏放产品截图，下半屏放人", pal: "paperwhite" },
   { id: "icons", name: "图标暗纹 + 光", seen: "@andiexplains", use: "讲工具、插件；光的颜色跟着内容换", pal: "nightlime" },
   { id: "nodes", name: "流程连线", seen: "@agent_guy_himanshu", use: "讲自动化：绿光沿着线跑到下一步", pal: "editor" },
   { id: "blurui", name: "虚化的界面", seen: "@lazyscaler", use: "报产品名的那一秒，前面放清楚的图标", pal: "ink" },
   { id: "ghostui", name: "界面残影 + 碎片", seen: "@pedrambuilds", use: "讲产品更新、冲突感强的开头", pal: "warmblack" },
-  { id: "glow", name: "卡片底光", seen: "@pedrambuilds、@aadit.yaai", use: "只有一张卡时，让它跳出来", pal: "slateblack" },
+  { id: "glow", name: "卡片底光", seen: "@pedrambuilds；@aadit.yaai", use: "只有一张卡时，让它跳出来", pal: "slateblack" },
   { id: "twotone", name: "两段渐变", seen: "@awakpenn", use: "合集、清单。上半留白放标题", pal: "lemon" },
   { id: "studio", name: "影棚渐变", seen: "@giulia.seabraa", use: "白色剪影小图、衬线斜体大字", pal: "terracotta" },
   { id: "terminal", name: "终端取景框", seen: "@benkimball.ai", use: "开源项目、命令行、排行榜", pal: "black" },
@@ -371,7 +429,17 @@ export const PALETTES = {
   brick: { bg: "#AC3D37", ink: "#FFF6EC", accent: "#FBF5E9" },
   terracotta: { bg: "#9E5A4B", ink: "#FFF8F2", accent: "#F3E3D6" },
   lemon: { bg: "#F7FF99", ink: "#0B0B0B", accent: "#4C0CD4" },
+  // 头伸出框的版式用的三种底：米白 @nick_saraev；浅灰、深夜蓝 @swerikcodes（讲完一条就换一种）
+  ivory: { bg: "#F6F5F0", ink: "#1A1A1A", accent: "#F7DC5F", cell: 92 },
+  canvas: { bg: "#EFF1F5", ink: "#14161C", accent: "#FAF738" },
+  canvasdark: { bg: "#090E21", ink: "#FFFFFF", accent: "#FAF738" },
   // 背景专用
+  curtain: { bg: "#070932", ink: "#FFFFFF", accent: "#4F6BFB" },
+  halo: { bg: "#F6F4EF", ink: "#1B1B1E", accent: "#FF6A13" },
+  poster: { bg: "#C81E1E", ink: "#FFFFFF", accent: "#FFFFFF" },
+  blinds: { bg: "#0B2A5C", ink: "#F6E05A", accent: "#3E86C4" },
+  curtaindeep: { bg: "#050720", ink: "#FFFFFF", accent: "#3446B8" },
+  lounge: { bg: "#2A1712", ink: "#FFFFFF", accent: "#FFC22E" },
   nightlime: { bg: "#080C19", ink: "#FFFFFF", accent: "#B9F23A" },
   gold: { bg: "#08070C", ink: "#FFFFFF", accent: "#F0B24A" },
   // 彩色舞台的六面墙，从 @thealexyorgov 那条取的

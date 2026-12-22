@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "真人 + demo 的六条样片，用 ugc-recut 的零件拼的",
+  "description": "真人 + demo 的十条样片，用 ugc-recut 的零件拼的",
   "scripts": {
-    "setup": "mkdir -p src/kit && if [ -d ../kit ]; then cp -R ../kit/. src/kit/; fi && python3 tools/placeholder.py",
+    "setup": "mkdir -p src/kit public/fonts && if [ -d ../kit ]; then cp -R ../kit/. src/kit/; fi && cp src/kit/fonts/*.woff public/fonts/ && python3 tools/placeholder.py",
     "studio": "remotion studio src/index.tsx",
     "render": "remotion render src/index.tsx",
     "check": "tsc --noEmit"

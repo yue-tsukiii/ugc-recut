@@ -1,5 +1,5 @@
-// 把 kit 里的纯色底、代码背景、版式画成三张图：solids.png、backgrounds.png、layouts.png
-// usage: node boards.mjs <outDir> [solids|backgrounds|layouts]
+// 把 kit 里的纯色底、代码背景、版式画成四张图：solids.png、backgrounds.png、layouts.png、moves.png
+// usage: node boards.mjs <outDir> [solids|backgrounds|layouts|moves]
 // 用本机的 Chrome 截图，另外要有 ffmpeg。Chrome 不在默认位置时用环境变量 CHROME 指过去。
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -8,6 +8,7 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { LAYOUTS, layoutSvg } from "../assets/kit/layouts.js";
 import { SOLIDS, BACKGROUNDS, PALETTES, isDark } from "../assets/kit/bg.js";
+import { MOVES } from "../assets/kit/moves.js";
 
 const kit = path.join(path.dirname(fileURLToPath(import.meta.url)), "../assets/kit");
 const out = path.resolve(process.argv[2] || "."), only = process.argv[3];
@@ -37,7 +38,7 @@ if (!only || only === "solids") {
   const cols = 7, w = 2100;
   shot("solids.png", page(`<h1>常用的纯色背景</h1><div class="sub">色值从参考片子的画面里取的，标了是谁的片子</div><div class="g" style="grid-template-columns:repeat(${cols},1fr)">${SOLIDS.map((s) => {
     const P = PALETTES[s.id]; return `<div><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="${s.hex}"/><text x="26" y="64" font-size="36" font-weight="800" fill="${P.ink}">${s.name}</text><text x="26" y="100" font-size="24" fill="${P.ink}" opacity=".75">${s.hex}</text><rect x="26" y="306" width="110" height="64" rx="12" fill="${P.accent}"/><rect x="150" y="306" width="64" height="64" rx="12" fill="${P.ink}"/></svg><h2>${s.use}</h2><p>${s.seen}</p></div>`;
-  }).join("")}</div>`), w, 1700);
+  }).join("")}</div>`), w, 2300);
 }
 if (!only || only === "backgrounds") {
   const card = (b) => `<div><canvas width="540" height="960" data-id="${b.id}" data-pal="${b.pal}"></canvas><h2>${b.name}</h2><p>${b.use}</p>${b.seen ? `<p><b>${b.seen}</b></p>` : ""}</div>`;
@@ -53,4 +54,9 @@ if (!only || only === "layouts") {
   const groups = [["热门视频里的（以英文为主）", LAYOUTS.filter((l) => !l.jp)], ["日语视频里的", LAYOUTS.filter((l) => l.jp)]];
   const rows = (ls) => Math.ceil(ls.reduce((a, l) => a + l.frames.length, 0) / cols);
   shot("layouts.png", page(`<h1>真人 + demo 的版式</h1><div class="sub">位置和大小按原片截图量的比例画，人物是画的示意</div>${groups.map(([h, ls]) => `<h3>${h}</h3><div class="g" style="grid-auto-flow:dense;grid-template-columns:repeat(${cols},1fr)">${ls.map(cell).join("")}</div>`).join("")}`), w, 320 + groups.reduce((a, g) => a + 130 + rows(g[1]) * 950, 0));
+}
+if (!only || only === "moves") {
+  const img = (id) => `data:image/webp;base64,${fs.readFileSync(path.join(kit, "../../docs/moves", id + ".webp")).toString("base64")}`;
+  const cell = (m) => `<div><img src="${img(m.id)}" style="display:block;width:100%;border-radius:14px"><h2>${m.name}</h2><p><b>${m.use}</b></p><p>${m.part} · ${m.who}</p></div>`;
+  shot("moves.png", page(`<h1>动效</h1><div class="sub">每个五格，从左到右是先后。都有现成的 Remotion 零件</div><div class="g" style="grid-template-columns:repeat(3,1fr);gap:60px 44px">${MOVES.map(cell).join("")}</div>`), 2500, 320 + Math.ceil(MOVES.length / 3) * 640);
 }

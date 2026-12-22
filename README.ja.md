@@ -6,7 +6,7 @@
 
 ## できあがりの例
 
-6本とも同じ録音から作り、見た目を1本ずつ変えています。画像を押すと、音声つきの動画が見られます。音声は中国語で、字幕と画面の文字は日本語です。
+最初の6本は同じ録音から作り、見た目を1本ずつ変えています。画像を押すと、音声つきの動画が見られます。音声は中国語で、字幕と画面の文字は日本語です。
 
 <table>
 <tr>
@@ -18,6 +18,17 @@
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/3-agentic-workflow.ja.mp4"><img src="docs/samples/ja/3-agentic-workflow.webp" width="100%" alt="サンプル：エージェント型のワークフロー"></a><br><b>流れを説明する</b><br>つないだ箱の間を、光が走ります</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/4-runaway-horse.ja.mp4"><img src="docs/samples/ja/4-runaway-horse.webp" width="100%" alt="サンプル：暴れ馬"></a><br><b>危険を伝える</b><br>カラーのステージ。大事な言葉で、壁の色が変わります</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/5-hard-limits.ja.mp4"><img src="docs/samples/ja/5-hard-limits.webp" width="100%" alt="サンプル：越えない線"></a><br><b>ルールやリストを見せる</b><br>人をぼかしてカードを見せ、項目に一つずつ鍵をかけます</td>
+</tr>
+</table>
+
+**新しく4本を追加しました。** 動きが中心です。画面の文字は中国語です。
+
+<table>
+<tr>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/6-words-around-you.mp4"><img src="docs/samples/6-words-around-you.webp" width="100%" alt="サンプル：文字が人のまわりを回る"></a><br><b>文字が人のまわりを回る</b><br>手前の文字はぼけ、リボンが頭の後ろから前へ回り込みます</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.mp4"><img src="docs/samples/7-list-of-skills.webp" width="100%" alt="サンプル：たくさんのものを紹介する"></a><br><b>たくさんのものを紹介する</b><br>カードが画面を埋め、色のカードを1枚ずつめくります</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.mp4"><img src="docs/samples/8-words-in-the-room.webp" width="100%" alt="サンプル：空間に文字を置く"></a><br><b>空間に文字を置く</b><br>頭の後ろに立体の大きな文字。体のまわりにも文字が並びます</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.mp4"><img src="docs/samples/9-sentence-builds-up.webp" width="100%" alt="サンプル：一文が組み上がる"></a><br><b>一文が組み上がる</b><br>話した言葉が順に出て、大きな文字は頭に沿って曲がります</td>
 </tr>
 </table>
 
@@ -64,21 +75,25 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 ## 入っているもの
 
-**人物 + デモのレイアウト19種類。** 位置と大きさは、元の動画から測りました。
+**人物 + デモのレイアウト30種類。** 位置と大きさは、元の動画から測りました。
 
-<a href="docs/layouts.ja.webp"><img src="docs/layouts.ja.webp" width="100%" alt="19種類のレイアウト図"></a>
+<a href="docs/layouts.ja.webp"><img src="docs/layouts.ja.webp" width="100%" alt="30種類のレイアウト図"></a>
 
-**コードで描く背景23種類。** すべて動きます。色は自由に変えられます。
+**動き37種類。** どれも、すぐ使える部品と元の動画のリンクがあります。一覧は [moves.js](assets/kit/moves.js)（中国語）です。
 
-<a href="docs/backgrounds.ja.webp"><img src="docs/backgrounds.ja.webp" width="100%" alt="コードで描く23種類の背景"></a>
+<a href="docs/moves.ja.webp"><img src="docs/moves.ja.webp" width="100%" alt="37種類の動き。5コマずつ"></a>
 
-<details><summary><b>無地の背景14色</b></summary>
+**コードで描く背景28種類。** すべて動きます。色は自由に変えられます。
 
-<img src="docs/solids.ja.webp" width="100%" alt="無地の背景14色">
+<a href="docs/backgrounds.ja.webp"><img src="docs/backgrounds.ja.webp" width="100%" alt="コードで描く28種類の背景"></a>
+
+<details><summary><b>無地の背景17色</b></summary>
+
+<img src="docs/solids.ja.webp" width="100%" alt="無地の背景17色">
 
 </details>
 
-**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。ほかに Remotion の部品、サンプル6本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
+**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。ほかに Remotion の部品、サンプル10本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
 
 ## 録画がなくても試せます
 
@@ -102,10 +117,11 @@ requestAnimationFrame(loop);
 
 ## 参考にした動画
 
-Instagram の動画29本です。リンクと、それぞれから何を学んだかを [references/sources.md](references/sources.md)（中国語）にまとめています。このリポジトリにあるのはリンクだけで、元の動画の画面は入っていません。
+Instagram の動画48本です。リンクと、それぞれから何を学んだかを [references/sources.md](references/sources.md)（中国語）にまとめています。このリポジトリにあるのはリンクだけで、元の動画の画面は入っていません。
 
 ## ライセンス
 
 - コードと図：[MIT](LICENSE)
+- 太い中国語フォント `heavy.woff` は源ノ角ゴシックから作ったもので、元のライセンス [SIL OFL](assets/kit/fonts/heavy-OFL.txt) に従います。
 - **サンプル動画とプレビュー画像に写っている本人の姿、声、話の内容は、MIT の対象外です。** 仕上がりを見せるためだけに載せています。編集、合成、モデルの学習には使わないでください。
 - [Remotion](https://www.remotion.dev/docs/license) には独自のライセンスがあります。個人と小さなチームは無料で、規模の大きい会社は購入が必要です。使う前に確認してください。

@@ -9,6 +9,8 @@ export const FONT = "'Inter Variable', Inter, 'PingFang SC', sans-serif", MONO =
 /** 原录音里的秒数 → 这条片子里的帧 */
 export const local = (c: Clip, s: number) => { let off = 0; const f = s * 30; for (let i = 0; i < c.frames.length; i++) { const [a, b] = c.frames[i]; if (f < b || i === c.frames.length - 1) return off + Math.max(0, f - a); off += b - a; } return off; };
 const cut = (c: Clip, s: number) => { let off = 0, i = 0; while (i < c.frames.length - 1 && s * 30 >= c.frames[i][1]) { off += c.frames[i][1] - c.frames[i][0]; i++; } return Math.max(off, Math.ceil(local(c, s) - 2 - 1e-6)); };
+/** 说到第 s 秒这句时，镜头切在整条片的第几帧（给 FlashCut 用） */
+export const cutFrame = cut;
 const srcOf = (c: Clip, f: number) => { let off = 0; for (const [a, b] of c.frames) { if (f < off + b - a) return f - off + a; off += b - a; } return f; };
 const Ctx = createContext<{ c: Clip; a: number }>({ c: null as unknown as Clip, a: 0 });
 
@@ -18,6 +20,8 @@ export const Film: React.FC<{ c: Clip; bg: string; children: React.ReactNode; hi
 export const Scene: React.FC<{ a: number; b?: number; name: string; children: React.ReactNode }> = ({ a, b, name, children }) => { const { c } = useContext(Ctx), s = cut(c, a), e = b === undefined ? c.n : cut(c, b); return <Sequence from={s} durationInFrames={e - s} name={name}><Ctx.Provider value={{ c, a: s }}>{children}</Ctx.Provider></Sequence>; };
 /** 在镜头里用：说到第 s 秒那个词是第几帧（提前 1 帧出现） */
 export const useT = () => { const { c, a } = useContext(Ctx); return (s: number) => Math.round(local(c, s)) - a - 1; };
+/** 这个镜头从原录音第几帧开始（直接用 Captions 时填给 from） */
+export const useNow = () => { const { c, a } = useContext(Ctx); return srcOf(c, a); };
 export const Me: React.FC<{ cx?: number; top: number; scale: number; push?: number; blur?: number }> = ({ cx = 540, ...p }) => { const { c, a } = useContext(Ctx); /* 素材底边不能露出来：位置不够低就往下挪 */ const top = Math.max(p.top, 1920 + (p.blur ? 60 : 4) - (1080 - c.headTop) * p.scale); return <Person src={`${c.id}.webm`} w={1620} h={1080} headX={c.headX} headTop={c.headTop} cx={cx} from={a} {...p} top={top} />; };
 export const Cap: React.FC<{ y: number; x?: number; size?: number }> = ({ y, x, size = 76 }) => { const { c, a } = useContext(Ctx); return <Captions cues={CUES[c.id]} end={1e9} from={srcOf(c, a)} y={y} x={x} size={size} look="plate" accent={c.accent} keyInk={c.keyInk} />; };
 

@@ -6,7 +6,7 @@ English · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ## What it makes
 
-All six are cut from one recording, each in its own style. Click a picture to watch the full film with sound. The voice is Chinese; the captions and everything on screen are in English.
+The first six are cut from one recording, each in its own style. Click a picture to watch the full film with sound. The voice is Chinese; the captions and everything on screen are in English.
 
 <table>
 <tr>
@@ -18,6 +18,17 @@ All six are cut from one recording, each in its own style. Click a picture to wa
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/3-agentic-workflow.en.mp4"><img src="docs/samples/en/3-agentic-workflow.webp" width="100%" alt="Sample: agentic workflow"></a><br><b>Explain a workflow</b><br>Connected nodes, with light running along the lines</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/4-runaway-horse.en.mp4"><img src="docs/samples/en/4-runaway-horse.webp" width="100%" alt="Sample: runaway horse"></a><br><b>Warn about a risk</b><br>A color stage. The whole wall changes on the key word</td>
 <td><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.0.0/5-hard-limits.en.mp4"><img src="docs/samples/en/5-hard-limits.webp" width="100%" alt="Sample: hard limits"></a><br><b>Set rules, show a list</b><br>The person blurs, the card stays sharp, and each item locks</td>
+</tr>
+</table>
+
+**Four new ones, all about motion.** The words on screen are in Chinese.
+
+<table>
+<tr>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/6-words-around-you.mp4"><img src="docs/samples/6-words-around-you.webp" width="100%" alt="Sample: Words circle around you"></a><br><b>Words circle around you</b><br>Near words blur, and a ribbon wraps from behind the head to the front</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.mp4"><img src="docs/samples/7-list-of-skills.webp" width="100%" alt="Sample: Go through a list"></a><br><b>Go through a list</b><br>Cards fill the screen, then color cards flip by one at a time</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.mp4"><img src="docs/samples/8-words-in-the-room.webp" width="100%" alt="Sample: Words in the room"></a><br><b>Words in the room</b><br>A big 3D word stands behind the head, with a ring of words around the body</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.mp4"><img src="docs/samples/9-sentence-builds-up.webp" width="100%" alt="Sample: A sentence builds up"></a><br><b>A sentence builds up</b><br>Each word shows up as it is said, and the big one bends over the head</td>
 </tr>
 </table>
 
@@ -64,21 +75,25 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 ## What's inside
 
-**19 talking-head + demo layouts.** Positions and sizes were measured from the original videos:
+**30 talking-head + demo layouts.** Positions and sizes were measured from the original videos:
 
-<a href="docs/layouts.en.webp"><img src="docs/layouts.en.webp" width="100%" alt="Diagrams of the 19 layouts"></a>
+<a href="docs/layouts.en.webp"><img src="docs/layouts.en.webp" width="100%" alt="Diagrams of the 30 layouts"></a>
 
-**23 backgrounds drawn in code.** They all move, and you can change the colors:
+**37 motion effects.** Each has a ready-made part and a link to the video it came from, listed in [moves.js](assets/kit/moves.js) (in Chinese):
 
-<a href="docs/backgrounds.en.webp"><img src="docs/backgrounds.en.webp" width="100%" alt="The 23 code-drawn backgrounds"></a>
+<a href="docs/moves.en.webp"><img src="docs/moves.en.webp" width="100%" alt="The 37 motion effects, five frames each"></a>
 
-<details><summary><b>14 solid colors</b></summary>
+**28 backgrounds drawn in code.** They all move, and you can change the colors:
 
-<img src="docs/solids.en.webp" width="100%" alt="The 14 solid colors">
+<a href="docs/backgrounds.en.webp"><img src="docs/backgrounds.en.webp" width="100%" alt="The 28 code-drawn backgrounds"></a>
+
+<details><summary><b>17 solid colors</b></summary>
+
+<img src="docs/solids.en.webp" width="100%" alt="The 17 solid colors">
 
 </details>
 
-**Scripts and parts:** cut out the person, remove dark edges, fill in hands the cutout missed, time the captions, and check the finished film. There are also Remotion parts, the full source of the six samples, and a [table of motion measured frame by frame](references/motion.md) (in Chinese). [SKILL.md](SKILL.md) explains how to use them (in Chinese).
+**Scripts and parts:** cut out the person, remove dark edges, fill in hands the cutout missed, time the captions, and check the finished film. There are also Remotion parts, the full source of the ten samples, and a [table of motion measured frame by frame](references/motion.md) (in Chinese). [SKILL.md](SKILL.md) explains how to use them (in Chinese).
 
 ## Try it without any footage
 
@@ -102,10 +117,11 @@ requestAnimationFrame(loop);
 
 ## Videos it learned from
 
-29 Instagram videos. The links, and what was taken from each, are in [references/sources.md](references/sources.md) (in Chinese). This repository has only the links, none of their footage.
+48 Instagram videos. The links, and what was taken from each, are in [references/sources.md](references/sources.md) (in Chinese). This repository has only the links, none of their footage.
 
 ## License
 
 - Code and diagrams: [MIT](LICENSE).
+- The heavy Chinese font, `heavy.woff`, is made from Source Han Sans and keeps its own license, the [SIL OFL](assets/kit/fonts/heavy-OFL.txt).
 - **The real person's likeness, voice and words in the sample films and preview images are not covered by MIT.** They are here only to show the result. Please don't edit them, generate from them, or train models on them.
 - [Remotion](https://www.remotion.dev/docs/license) has its own license. It is free for individuals and small teams, and larger companies need to buy one. Check it before you use it.
