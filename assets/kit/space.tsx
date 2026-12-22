@@ -3,7 +3,7 @@
 // 镜头一动，近的走得快、远的走得慢；离人越远越虚。这两样都是算出来的，不用自己调模糊。
 import React, { createContext, useContext, useId, useMemo } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { clamp, ease, FONTS, FontId } from "./kit";
+import { adv, clamp, ease, FONTS, FontId } from "./kit";
 
 /** x、y 是画面坐标：在人站的那个平面上（z=0、镜头没动时）1 就是 1 像素 */
 export type P3 = [number, number, number];
@@ -81,7 +81,7 @@ export const Ribbon: React.FC<Strip & { part: "back" | "front" }> = ({ at, path,
 export type SpokenWord = [string, number, boolean?];
 export const PathText: React.FC<{ at: number; out?: number; path: P3[]; words: SpokenWord[]; size: number; rev?: boolean; cx?: number; slide?: number; lift?: number; from?: string; to?: string; part?: "back" | "front" }> = ({ at, out, path, words, size, rev, cx = 550, slide = 0.55, lift = 26, from = "#FFC62E", to = "#FFFFFF" }) => {
   const f = useCurrentFrame(), { c, K } = useContext(Ctx), T = FONTS.hei;
-  const chars = useMemo(() => words.flatMap(([t, w, key]) => [...t].map((ch) => ({ ch, w, key, a: ch === " " ? 0.3 : /[\x20-\x7e]/.test(ch) ? 0.62 : 0.97 }))), [words]);
+  const chars = useMemo(() => words.flatMap(([t, w, key]) => [...t].map((ch) => ({ ch, w, key, a: adv(ch, "hei") }))), [words]);
   if (f < at) return null;
   // 字的中线比飘带高半个字：先把整条线往上挪再量长度，弯的地方字才不会挤在一起
   const N = 220, S0 = spline(wave(path, f), N), S1 = rev ? [...S0].reverse() : S0, up = lift + size * 0.5, len = [0];

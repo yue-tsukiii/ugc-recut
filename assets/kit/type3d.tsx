@@ -3,7 +3,7 @@
 // 单位：人站的平面 z=0，那里 1 就是画面上 1 像素；z 大 = 离镜头近，z 小 = 在人后面。人的层次固定是 1000。
 import React, { createContext, useContext, useId } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { clamp, ease, FONTS, FontId } from "./kit";
+import { adv, clamp, ease, FONTS, FontId } from "./kit";
 
 const D = 1600, io = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }), back = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
 /** 镜头的一站：第 at 帧起走 d 帧，看向 (x, y)，放大 zoom；ry 左右绕着转几度，rx 上下 */
@@ -41,7 +41,6 @@ const Glyph: React.FC<Look & { ch: string; m: DOMMatrix; o?: number; soft?: numb
   const one = (i: number, top: boolean) => <svg key={i} width={B} height={B} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", transformOrigin: "0 0", transform: T.translate(0, 0, n ? (-dp * i) / n : 0).toString() }}>{top ? <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={B / 2 - size * 0.46} y2={B / 2 + size * 0.46}><stop stopColor={C.face[0]} /><stop offset="1" stopColor={C.face[1]} /></linearGradient></defs> : null}<text x={B / 2} y={B / 2 + size * F.size * 0.37} textAnchor="middle" fontFamily={F.font} fontWeight={F.weight} fontSize={size * F.size} fill={top ? `url(#${id})` : C.side} stroke={top ? `url(#${id})` : C.side} strokeWidth={size * fat} strokeLinejoin="round">{ch}</text></svg>;
   return <div style={{ position: "absolute", left: 0, top: 0, zIndex: q.z + bias, opacity: o, filter: `brightness(${q.lum.toFixed(3)})${b > 0.4 ? ` blur(${b.toFixed(1)}px)` : ""}${shadow ? ` drop-shadow(0 ${size * 0.06 * q.s}px ${size * 0.09 * q.s}px rgba(8,8,14,${shadow}))` : ""}` }}>{(q.front ? [...lay].reverse() : lay).map((i) => one(i, i === (q.front ? 0 : n)))}</div>;
 };
-const adv = (c: string, _font: FontId = "fat") => (/[\u2E80-\uFFEF]/.test(c) ? 0.97 : /[ilI1.,·'! ]/.test(c) ? 0.34 : /[mwMW]/.test(c) ? 0.86 : 0.62);
 /** 每个字中心离整个词中心多远，单位是字号 */
 const spread = (t: string, font?: FontId, gap = 1) => { const A = [...t].map((c) => adv(c, font) * gap), L = A.reduce((a, b) => a + b, 0); let x = -L / 2; return { L, at: A.map((a) => { const c = x + a / 2; x += a; return c; }) }; };
 

@@ -62,14 +62,14 @@ The first six are cut from one recording, each in its own style. Click a picture
 </tr>
 </table>
 
-**Four new ones, all about motion.** The words on screen are in Chinese.
+**Four new ones, all about motion.**
 
 <table>
 <tr>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/6-words-around-you.mp4"><img src="docs/samples/6-words-around-you.webp" width="100%" alt="Sample: Words circle around you"></a><br><b>Words circle around you</b><br>Near words blur, and a ribbon wraps from behind the head to the front</td>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.mp4"><img src="docs/samples/7-list-of-skills.webp" width="100%" alt="Sample: Go through a list"></a><br><b>Go through a list</b><br>Cards fill the screen, then color cards flip by one at a time</td>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.mp4"><img src="docs/samples/8-words-in-the-room.webp" width="100%" alt="Sample: Words in the room"></a><br><b>Words in the room</b><br>A big 3D word stands behind the head, with a ring of words around the body</td>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.mp4"><img src="docs/samples/9-sentence-builds-up.webp" width="100%" alt="Sample: A sentence builds up"></a><br><b>A sentence builds up</b><br>Each word shows up as it is said, and the big one bends over the head</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/6-words-around-you.en.mp4"><img src="docs/samples/en/6-words-around-you.webp" width="100%" alt="Sample: Words circle around you"></a><br><b>Words circle around you</b><br>Near words blur, and a ribbon wraps from behind the head to the front</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.en.mp4"><img src="docs/samples/en/7-list-of-skills.webp" width="100%" alt="Sample: Go through a list"></a><br><b>Go through a list</b><br>Cards fill the screen, then color cards flip by one at a time</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.en.mp4"><img src="docs/samples/en/8-words-in-the-room.webp" width="100%" alt="Sample: Words in the room"></a><br><b>Words in the room</b><br>A big 3D word stands behind the head, with a ring of words around the body</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.en.mp4"><img src="docs/samples/en/9-sentence-builds-up.webp" width="100%" alt="Sample: A sentence builds up"></a><br><b>A sentence builds up</b><br>Each word shows up as it is said, and the big one bends over the head</td>
 </tr>
 </table>
 

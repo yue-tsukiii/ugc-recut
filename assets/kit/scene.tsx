@@ -2,11 +2,11 @@
 // 数字见 references/motion.md「第四批」，原片链接见 assets/kit/moves.js。和 kit.tsx 放在一起用。
 import React, { useId } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { clamp, ease, FONTS, FontId } from "./kit";
+import { adv, clamp, ease, FONTS, FontId } from "./kit";
 const io = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
 const back = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.5)) });
 const rnd = (i: number, k = 1) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
-const wide = (c: string) => (c === " " ? 0.34 : /[\x20-\x7e]/.test(c) ? 0.64 : 0.98);
+const wide = (c: string) => adv(c);
 
 // ---------- 2. 脸上打一个框，旁边手写名字（@joelvanbeekfilms） ----------
 /** 框从脸中间一个小点长到位，6 帧，右上、左下各一个实心方块；第 5 帧起画箭头（7 帧），名字跟着写出来。(x, y) 是框的中心，s 是边长 */

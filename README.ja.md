@@ -62,14 +62,14 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 </tr>
 </table>
 
-**新しく4本を追加しました。** 動きが中心です。画面の文字は中国語です。
+**新しく4本を追加しました。** 動きが中心です。
 
 <table>
 <tr>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/6-words-around-you.mp4"><img src="docs/samples/6-words-around-you.webp" width="100%" alt="サンプル：文字が人のまわりを回る"></a><br><b>文字が人のまわりを回る</b><br>手前の文字はぼけ、リボンが頭の後ろから前へ回り込みます</td>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.mp4"><img src="docs/samples/7-list-of-skills.webp" width="100%" alt="サンプル：たくさんのものを紹介する"></a><br><b>たくさんのものを紹介する</b><br>カードが画面を埋め、色のカードを1枚ずつめくります</td>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.mp4"><img src="docs/samples/8-words-in-the-room.webp" width="100%" alt="サンプル：空間に文字を置く"></a><br><b>空間に文字を置く</b><br>頭の後ろに立体の大きな文字。体のまわりにも文字が並びます</td>
-<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.mp4"><img src="docs/samples/9-sentence-builds-up.webp" width="100%" alt="サンプル：一文が組み上がる"></a><br><b>一文が組み上がる</b><br>話した言葉が順に出て、大きな文字は頭に沿って曲がります</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/6-words-around-you.ja.mp4"><img src="docs/samples/ja/6-words-around-you.webp" width="100%" alt="サンプル：文字が人のまわりを回る"></a><br><b>文字が人のまわりを回る</b><br>手前の文字はぼけ、リボンが頭の後ろから前へ回り込みます</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.ja.mp4"><img src="docs/samples/ja/7-list-of-skills.webp" width="100%" alt="サンプル：たくさんのものを紹介する"></a><br><b>たくさんのものを紹介する</b><br>カードが画面を埋め、色のカードを1枚ずつめくります</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.ja.mp4"><img src="docs/samples/ja/8-words-in-the-room.webp" width="100%" alt="サンプル：空間に文字を置く"></a><br><b>空間に文字を置く</b><br>頭の後ろに立体の大きな文字。体のまわりにも文字が並びます</td>
+<td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.ja.mp4"><img src="docs/samples/ja/9-sentence-builds-up.webp" width="100%" alt="サンプル：一文が組み上がる"></a><br><b>一文が組み上がる</b><br>話した言葉が順に出て、大きな文字は頭に沿って曲がります</td>
 </tr>
 </table>
 
