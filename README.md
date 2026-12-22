@@ -47,7 +47,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 ## What it makes
 
-The first six are cut from one recording, each in its own style. Click a picture to watch the full film with sound. The voice is Chinese; the captions and everything on screen are in English.
+The first six are cut from one recording, each in its own style. Click a picture to watch the full film with sound. The voice is Chinese. Captions and on-screen text are in English, except in the three newest films.
 
 <table>
 <tr>
@@ -62,7 +62,7 @@ The first six are cut from one recording, each in its own style. Click a picture
 </tr>
 </table>
 
-**Four new ones, all about motion.**
+**Four that are all about motion:**
 
 <table>
 <tr>
@@ -70,6 +70,16 @@ The first six are cut from one recording, each in its own style. Click a picture
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.en.mp4"><img src="docs/samples/en/7-list-of-skills.webp" width="100%" alt="Sample: Go through a list"></a><br><b>Go through a list</b><br>Cards fill the screen, then color cards flip by one at a time</td>
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.en.mp4"><img src="docs/samples/en/8-words-in-the-room.webp" width="100%" alt="Sample: Words in the room"></a><br><b>Words in the room</b><br>A big 3D word stands behind the head, with a ring of words around the body</td>
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.en.mp4"><img src="docs/samples/en/9-sentence-builds-up.webp" width="100%" alt="Sample: A sentence builds up"></a><br><b>A sentence builds up</b><br>Each word shows up as it is said, and the big one bends over the head</td>
+</tr>
+</table>
+
+**Three new ones, for three ways of talking.** The words on screen are in Chinese.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/10-quiet-and-cinematic.mp4"><img src="docs/samples/10-quiet-and-cinematic.webp" width="100%" alt="Sample: Quiet and cinematic"></a><br><b>Quiet and cinematic</b><br>Color flashes on the key word, a soft light leak between scenes, one word left on screen</td>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/11-explain-an-idea.mp4"><img src="docs/samples/11-explain-an-idea.webp" width="100%" alt="Sample: Explain an idea"></a><br><b>Explain an idea</b><br>You shrink into a card, a crowd of arrows changes one by one, a globe turns to each country</td>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/12-screen-below.mp4"><img src="docs/samples/12-screen-below.webp" width="100%" alt="Sample: You above, screen below"></a><br><b>You above, screen below</b><br>One big word at a time on the seam, and a red ring around the button to press</td>
 </tr>
 </table>
 
@@ -81,9 +91,9 @@ The people, companies, numbers and app screens in the films are made up.
 
 <a href="docs/layouts.en.webp"><img src="docs/layouts.en.webp" width="100%" alt="Diagrams of the 30 layouts"></a>
 
-**37 motion effects.** Each has a ready-made part and a link to the video it came from, listed in [moves.js](assets/kit/moves.js) (in Chinese):
+**50 motion effects.** Each has a ready-made part and a link to the video it came from, listed in [moves.js](assets/kit/moves.js) (in Chinese):
 
-<a href="docs/moves.en.webp"><img src="docs/moves.en.webp" width="100%" alt="The 37 motion effects, five frames each"></a>
+<a href="docs/moves.en.webp"><img src="docs/moves.en.webp" width="100%" alt="The 50 motion effects, five frames each"></a>
 
 **28 backgrounds drawn in code.** They all move, and you can change the colors:
 
@@ -95,7 +105,7 @@ The people, companies, numbers and app screens in the films are made up.
 
 </details>
 
-**Scripts and parts:** cut out the person, remove dark edges, fill in hands the cutout missed, time the captions, and check the finished film. There are also Remotion parts, the full source of the ten samples, and a [table of motion measured frame by frame](references/motion.md) (in Chinese). [SKILL.md](SKILL.md) explains how to use them (in Chinese).
+**Scripts and parts:** cut out the person, remove dark edges, fill in hands the cutout missed, time the captions, and check the finished film. There are also Remotion parts, the full source of the thirteen samples, and a [table of motion measured frame by frame](references/motion.md) (in Chinese). [SKILL.md](SKILL.md) explains how to use them (in Chinese).
 
 ## Try it without any footage
 
@@ -119,11 +129,12 @@ requestAnimationFrame(loop);
 
 ## Videos it learned from
 
-48 Instagram videos. The links, and what was taken from each, are in [references/sources.md](references/sources.md) (in Chinese). This repository has only the links, none of their footage.
+48 Instagram videos, plus 7 templates from Shorts Studio. The links, and what was taken from each, are in [references/sources.md](references/sources.md) (in Chinese). This repository has only the links, none of their footage.
 
 ## License
 
 - Code and diagrams: [MIT](LICENSE).
 - The heavy Chinese font, `heavy.woff`, is made from Source Han Sans and keeps its own license, the [SIL OFL](assets/kit/fonts/heavy-OFL.txt).
+- The n8n and Dify icons in `logos/` come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The trademarks belong to those companies.
 - **The real person's likeness, voice and words in the sample films and preview images are not covered by MIT.** They are here only to show the result. Please don't edit them, generate from them, or train models on them.
 - [Remotion](https://www.remotion.dev/docs/license) has its own license. It is free for individuals and small teams, and larger companies need to buy one. Check it before you use it.

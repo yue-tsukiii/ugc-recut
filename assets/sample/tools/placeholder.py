@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""占位素材：没有录像也能先把六条样片跑起来看版式和动效。画一个简单的人，配无声的音轨。
+"""占位素材：没有录像也能先把样片跑起来看版式和动效。画一个简单的人，配无声的音轨。
 用法 python3 tools/placeholder.py。public/ 里已经有的素材不会被盖掉。要有 ffmpeg、Pillow"""
 import json, os, subprocess
 from PIL import Image, ImageDraw

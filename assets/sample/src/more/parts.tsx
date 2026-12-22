@@ -22,7 +22,8 @@ export const Scene: React.FC<{ a: number; b?: number; name: string; children: Re
 export const useT = () => { const { c, a } = useContext(Ctx); return (s: number) => Math.round(local(c, s)) - a - 1; };
 /** 这个镜头从原录音第几帧开始（直接用 Captions 时填给 from） */
 export const useNow = () => { const { c, a } = useContext(Ctx); return srcOf(c, a); };
-export const Me: React.FC<{ cx?: number; top: number; scale: number; push?: number; blur?: number }> = ({ cx = 540, ...p }) => { const { c, a } = useContext(Ctx); /* 素材底边不能露出来：位置不够低就往下挪 */ const top = Math.max(p.top, 1920 + (p.blur ? 60 : 4) - (1080 - c.headTop) * p.scale); return <Person src={`${c.id}.webm`} w={1620} h={1080} headX={c.headX} headTop={c.headTop} cx={cx} from={a} {...p} top={top} />; };
+/** free：放在卡片里用，不自动往下挪（卡片自己会裁掉底边） */
+export const Me: React.FC<{ cx?: number; top: number; scale: number; push?: number; blur?: number; free?: boolean }> = ({ cx = 540, free, ...p }) => { const { c, a } = useContext(Ctx); /* 素材底边不能露出来：位置不够低就往下挪 */ const top = free ? p.top : Math.max(p.top, 1920 + (p.blur ? 60 : 4) - (1080 - c.headTop) * p.scale); return <Person src={`${c.id}.webm`} w={1620} h={1080} headX={c.headX} headTop={c.headTop} cx={cx} from={a} {...p} top={top} />; };
 export const Cap: React.FC<{ y: number; x?: number; size?: number }> = ({ y, x, size = 76 }) => { const { c, a } = useContext(Ctx); return <Captions cues={CUES[c.id]} end={1e9} from={srcOf(c, a)} y={y} x={x} size={size} look="plate" accent={c.accent} keyInk={c.keyInk} />; };
 
 export const B: React.FC<{ s: React.CSSProperties; children?: React.ReactNode }> = ({ s, children }) => <div style={{ position: "absolute", boxSizing: "border-box", fontFamily: FONT, ...s }}>{children}</div>;

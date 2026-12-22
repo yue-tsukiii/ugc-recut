@@ -59,6 +59,20 @@
 | [@romancurated](https://www.instagram.com/reel/Dgxce3YvkyB/) | 1564 / 124 | 蓝色弯字、手绘黄边、贴纸拼贴（后两样没做）；横屏 4:3 |
 | [@raystonheem](https://www.instagram.com/reel/DhHs7A9SpdY/) | 115 / 28 | 坐着讲新闻：胸前放标题，刷一道橙色，坏消息整个变灰 |
 
+### 2026-12-22 又补的 7 条
+
+来自 Higgsfield 的 Shorts Studio 模板墙。页面写了原片的，附上 Instagram 链接。
+
+| 模板页 | 原片 | 学了什么 |
+|---|---|---|
+| [键盘教程，@terencesia](https://higgsfield.ai/shorts-studio?preset=76ec0a3e-bac6-4d62-8063-60cdff8fef51) | [Instagram](https://www.instagram.com/reel/DeHPI4xTN8c/) | 接缝上一次一个大词、手画红圈、界面推近 |
+| [无脸页，@terencesia](https://higgsfield.ai/shorts-studio?preset=cd41c39a-7193-47a2-bf89-4d523c4b0d91) | [Instagram](https://www.instagram.com/reel/Dd_ES53TUPP/) | 红色手画的标记、上人下屏的比例 |
+| [AI 泡沫科普](https://higgsfield.ai/shorts-studio?preset=23cdf160-5984-4ef3-8b66-a25cf244728a) |  | 人缩成卡片、身后是虚掉的自己、白带子 |
+| [生物科普](https://higgsfield.ai/shorts-studio?preset=3bdf0e21-68ab-49bf-8d94-e1d0def0ca61) |  | 一群圆点变色、白底高卡片、圆圈自己画出来 |
+| [创业短片，praim219](https://higgsfield.ai/shorts-studio?preset=1105270a-2d67-4bb9-8b26-721d46fc5494) |  | 字在头两边、黑白一个词、胸前的东西 |
+| [自由职业，@jes.spresso](https://higgsfield.ai/shorts-studio?preset=70e0919c-59f8-4e6f-9b8e-4629b97e77a7) | [Instagram](https://www.instagram.com/reel/DZt9IKWC36t/) | 窄高的字一个个打出来 |
+| [转行故事，romanesquetoucan2413](https://higgsfield.ai/shorts-studio?preset=4907113a-48fa-4a1d-a53d-c9c5e145224e) |  | 关键词闪色、漏光换场 |
+
 ## 日语
 
 | 链接 | 学了什么 |

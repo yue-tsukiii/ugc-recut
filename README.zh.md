@@ -60,7 +60,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 </tr>
 </table>
 
-**新加的四条**，专门看动效：
+**四条专门看动效：**
 
 <table>
 <tr>
@@ -68,6 +68,16 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.mp4"><img src="docs/samples/7-list-of-skills.webp" width="100%" alt="样片：讲一堆东西"></a><br><b>讲一堆东西</b><br>卡片甩满屏，色卡一张张翻</td>
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.mp4"><img src="docs/samples/8-words-in-the-room.webp" width="100%" alt="样片：字长在画面里"></a><br><b>字长在画面里</b><br>立体大字压在头后面，一圈字绕着人</td>
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.mp4"><img src="docs/samples/9-sentence-builds-up.webp" width="100%" alt="样片：一句话搭起来"></a><br><b>一句话搭起来</b><br>说一个词出一个词，大字弯着绕在头上</td>
+</tr>
+</table>
+
+**新加的三条**，按讲法分：
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/10-quiet-and-cinematic.mp4"><img src="docs/samples/10-quiet-and-cinematic.webp" width="100%" alt="样片：电影感"></a><br><b>电影感</b><br>关键词闪一下颜色，漏光换场，安静的地方只留一个词</td>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/11-explain-an-idea.mp4"><img src="docs/samples/11-explain-an-idea.webp" width="100%" alt="样片：讲道理"></a><br><b>讲道理</b><br>人缩成卡片，一群箭头一个个变样，地球转到哪儿圈哪儿</td>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/12-screen-below.mp4"><img src="docs/samples/12-screen-below.webp" width="100%" alt="样片：上人下屏"></a><br><b>上人下屏</b><br>接缝上一次一个大词，红圈圈住要点的按钮</td>
 </tr>
 </table>
 
@@ -79,9 +89,9 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 <a href="docs/layouts.webp"><img src="docs/layouts.webp" width="100%" alt="30 种版式的示意图"></a>
 
-**37 种动效**，每种都有现成的零件和原片链接，列在 [moves.js](assets/kit/moves.js)：
+**50 种动效**，每种都有现成的零件和原片链接，列在 [moves.js](assets/kit/moves.js)：
 
-<a href="docs/moves.webp"><img src="docs/moves.webp" width="100%" alt="37 种动效，每种五格"></a>
+<a href="docs/moves.webp"><img src="docs/moves.webp" width="100%" alt="50 种动效，每种五格"></a>
 
 **28 种代码画的背景**，都会动，颜色随便换：
 
@@ -93,7 +103,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 </details>
 
-**脚本和零件**：抠人、去黑边、补抠像漏掉的手、对字幕、查成片的脚本，Remotion 零件，十条样片的完整源码，以及一份[逐帧量出来的动效表](references/motion.md)。用法都写在 [SKILL.md](SKILL.md)。
+**脚本和零件**：抠人、去黑边、补抠像漏掉的手、对字幕、查成片的脚本，Remotion 零件，十三条样片的完整源码，以及一份[逐帧量出来的动效表](references/motion.md)。用法都写在 [SKILL.md](SKILL.md)。
 
 ## 不用录像，先跑起来看看
 
@@ -117,11 +127,12 @@ requestAnimationFrame(loop);
 
 ## 参考了哪些视频
 
-48 条 Instagram 视频，链接和各自学了什么都列在 [references/sources.md](references/sources.md)。仓库里只有链接，没有他们的画面。
+48 条 Instagram 视频，加上 Shorts Studio 的 7 条模板，链接和各自学了什么都列在 [references/sources.md](references/sources.md)。仓库里只有链接，没有他们的画面。
 
 ## 许可
 
 - 代码和示意图：[MIT](LICENSE)。
 - 粗体中文字 `heavy.woff` 是思源黑体，用它自己的 [SIL OFL](assets/kit/fonts/heavy-OFL.txt)。
+- `logos/` 里的 n8n 和 Dify 图标来自 [Simple Icons](https://github.com/simple-icons/simple-icons)（CC0），商标归它们自己的公司。
 - **样片和预览图里的真人形象、声音和说的话不在 MIT 范围内**，只用来展示效果，请不要拿去剪辑、合成或训练模型。
 - [Remotion](https://www.remotion.dev/docs/license) 有自己的许可，个人和小团队免费，规模大一些的公司要买授权，用之前看一下。

@@ -47,7 +47,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 ## できあがりの例
 
-最初の6本は同じ録音から作り、見た目を1本ずつ変えています。画像を押すと、音声つきの動画が見られます。音声は中国語で、字幕と画面の文字は日本語です。
+最初の6本は同じ録音から作り、見た目を1本ずつ変えています。画像を押すと、音声つきの動画が見られます。音声は中国語です。字幕と画面の文字は日本語ですが、いちばん新しい3本だけは中国語です。
 
 <table>
 <tr>
@@ -62,7 +62,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 </tr>
 </table>
 
-**新しく4本を追加しました。** 動きが中心です。
+**動きが中心の4本です。**
 
 <table>
 <tr>
@@ -70,6 +70,16 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/7-list-of-skills.ja.mp4"><img src="docs/samples/ja/7-list-of-skills.webp" width="100%" alt="サンプル：たくさんのものを紹介する"></a><br><b>たくさんのものを紹介する</b><br>カードが画面を埋め、色のカードを1枚ずつめくります</td>
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/8-words-in-the-room.ja.mp4"><img src="docs/samples/ja/8-words-in-the-room.webp" width="100%" alt="サンプル：空間に文字を置く"></a><br><b>空間に文字を置く</b><br>頭の後ろに立体の大きな文字。体のまわりにも文字が並びます</td>
 <td width="25%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.1.0/9-sentence-builds-up.ja.mp4"><img src="docs/samples/ja/9-sentence-builds-up.webp" width="100%" alt="サンプル：一文が組み上がる"></a><br><b>一文が組み上がる</b><br>話した言葉が順に出て、大きな文字は頭に沿って曲がります</td>
+</tr>
+</table>
+
+**新しく3本を追加しました。** 話し方で分けています。画面の文字は中国語です。
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/10-quiet-and-cinematic.mp4"><img src="docs/samples/10-quiet-and-cinematic.webp" width="100%" alt="サンプル：静かで映画のような話し方"></a><br><b>静かで映画のような話し方</b><br>大事な言葉で色が光り、光もれで場面が変わります。静かな場面では言葉を一つだけ残します</td>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/11-explain-an-idea.mp4"><img src="docs/samples/11-explain-an-idea.webp" width="100%" alt="サンプル：しくみを説明する"></a><br><b>しくみを説明する</b><br>人がカードに縮み、並んだ矢印が一つずつ変わり、地球が国ごとに回ります</td>
+<td width="33%" valign="top"><a href="https://github.com/yue-tsukiii/ugc-recut/releases/download/v1.2.0/12-screen-below.mp4"><img src="docs/samples/12-screen-below.webp" width="100%" alt="サンプル：上に人、下に画面"></a><br><b>上に人、下に画面</b><br>境目に大きな言葉を一つずつ出し、押すボタンを赤い丸で囲みます</td>
 </tr>
 </table>
 
@@ -81,9 +91,9 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 <a href="docs/layouts.ja.webp"><img src="docs/layouts.ja.webp" width="100%" alt="30種類のレイアウト図"></a>
 
-**動き37種類。** どれも、すぐ使える部品と元の動画のリンクがあります。一覧は [moves.js](assets/kit/moves.js)（中国語）です。
+**動き50種類。** どれも、すぐ使える部品と元の動画のリンクがあります。一覧は [moves.js](assets/kit/moves.js)（中国語）です。
 
-<a href="docs/moves.ja.webp"><img src="docs/moves.ja.webp" width="100%" alt="37種類の動き。5コマずつ"></a>
+<a href="docs/moves.ja.webp"><img src="docs/moves.ja.webp" width="100%" alt="50種類の動き。5コマずつ"></a>
 
 **コードで描く背景28種類。** すべて動きます。色は自由に変えられます。
 
@@ -95,7 +105,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin https://huggingface
 
 </details>
 
-**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。ほかに Remotion の部品、サンプル10本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
+**スクリプトと部品：** 人物の切り抜き、黒いふちの除去、切り抜きで欠けた手の補修、字幕のタイミング合わせ、完成した動画のチェック用スクリプト。ほかに Remotion の部品、サンプル13本の全ソース、[動きを1コマずつ測った表](references/motion.md)（中国語）があります。使い方は [SKILL.md](SKILL.md)（中国語）に書いています。
 
 ## 録画がなくても試せます
 
@@ -119,11 +129,12 @@ requestAnimationFrame(loop);
 
 ## 参考にした動画
 
-Instagram の動画48本です。リンクと、それぞれから何を学んだかを [references/sources.md](references/sources.md)（中国語）にまとめています。このリポジトリにあるのはリンクだけで、元の動画の画面は入っていません。
+Instagram の動画48本と、Shorts Studio のテンプレート7本です。リンクと、それぞれから何を学んだかを [references/sources.md](references/sources.md)（中国語）にまとめています。このリポジトリにあるのはリンクだけで、元の動画の画面は入っていません。
 
 ## ライセンス
 
 - コードと図：[MIT](LICENSE)
 - 太い中国語フォント `heavy.woff` は源ノ角ゴシックから作ったもので、元のライセンス [SIL OFL](assets/kit/fonts/heavy-OFL.txt) に従います。
+- `logos/` にある n8n と Dify のアイコンは [Simple Icons](https://github.com/simple-icons/simple-icons)（CC0）のものです。商標はそれぞれの会社に帰属します。
 - **サンプル動画とプレビュー画像に写っている本人の姿、声、話の内容は、MIT の対象外です。** 仕上がりを見せるためだけに載せています。編集、合成、モデルの学習には使わないでください。
 - [Remotion](https://www.remotion.dev/docs/license) には独自のライセンスがあります。個人と小さなチームは無料で、規模の大きい会社は購入が必要です。使う前に確認してください。
