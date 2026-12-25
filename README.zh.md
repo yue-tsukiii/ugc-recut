@@ -2,15 +2,16 @@
 
 [English](README.md) · 中文 · [日本語](README.ja.md)
 
-**把「真人口播 + 产品 demo」的竖屏视频，重新剪成热门短视频的样子。** 一个 Claude Code skill。
+**把「真人口播 + 产品 demo」的竖屏视频，重新剪成热门短视频的样子。** 给 AI 用的 skill。
 
 ## 装上
 
 ```bash
+# 这是 Claude Code 的目录，别的 AI 换成它自己放 skill 的目录
 git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
 ```
 
-然后在 Claude Code 里直接说：
+然后直接对你的 AI 说：
 
 - 「这条口播帮我重剪一下，参考热门视频的样子」
 - 「这段 5 分钟的录音剪成几条，每条换一种样式」

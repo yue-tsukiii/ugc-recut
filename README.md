@@ -2,21 +2,22 @@
 
 English · [中文](README.zh.md) · [日本語](README.ja.md)
 
-**Recut a talking-head + product-demo video so it looks like the vertical videos that do well.** A Claude Code skill.
+**Recut a talking-head + product-demo video so it looks like the vertical videos that do well.** A skill for AI.
 
 ## Install
 
 ```bash
+# This is Claude Code's folder. For another AI, use its own skills folder.
 git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
 ```
 
-Then just ask Claude Code:
+Then just ask your AI:
 
 - "Recut this talking-head video to look like popular short videos"
 - "Cut this 5-minute recording into several videos, each in a different style"
 - "Which solid backgrounds are common? What code-drawn backgrounds are there besides grids?"
 
-The skill's own instructions are written in Chinese. You can talk to Claude in any language.
+The skill's own instructions are written in Chinese. You can talk to your AI in any language.
 
 <details><summary><b>First time? Install these first: Node, ffmpeg, Apple's command line tools, whisper.cpp</b></summary>
 

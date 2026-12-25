@@ -2,21 +2,22 @@
 
 [English](README.md) · [中文](README.zh.md) · 日本語
 
-**カメラに向かって話す動画と製品デモを、よく見られている縦型ショート動画のように編集し直します。** Claude Code の skill です。
+**カメラに向かって話す動画と製品デモを、よく見られている縦型ショート動画のように編集し直します。** AI に使わせるスキルです。
 
 ## インストール
 
 ```bash
+# Claude Code の場合の保存先です。ほかの AI では、その AI のスキル用フォルダに変えてください
 git clone https://github.com/yue-tsukiii/ugc-recut.git ~/.claude/skills/ugc-recut
 ```
 
-あとは Claude Code に、そのまま頼みます。
+あとは、お使いの AI にそのまま頼みます。
 
 - 「このトーク動画を、人気のショート動画のように編集し直して」
 - 「この5分の録音を何本かに分けて、1本ずつ違う見た目にして」
 - 「無地の背景はどんなものがよく使われる？ グリッド以外に、コードで描ける背景は？」
 
-skill の説明は中国語で書いていますが、Claude には日本語で頼めます。
+skill の説明は中国語で書いていますが、AI には日本語で頼めます。
 
 <details><summary><b>初めて使うときに入れておくもの：Node、ffmpeg、Apple のコマンドラインツール、whisper.cpp</b></summary>
 
